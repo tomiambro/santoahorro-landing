@@ -1,0 +1,120 @@
+interface StepSpec {
+  step: number;
+  badge: string;
+  title: string;
+  description: string;
+  visualHtml: string;
+}
+
+const steps: StepSpec[] = [
+  {
+    step: 1,
+    badge: "Paso 1",
+    title: "Elegí tus medios de pago",
+    description:
+      "Marcá en dos toques qué billeteras, bancos o efectivo usás (MODO, Cuenta DNI, Mercado Pago, débito o crédito).",
+    visualHtml: `
+      <span class="flex flex-col justify-center gap-2.5 rounded-xl bg-white p-4 border border-[var(--nx-border-primary)] shadow-sm h-full">
+        <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--nx-text-secondary)]">Tu stack personal</span>
+        <span class="flex flex-wrap gap-1.5">
+          <span class="rounded-full bg-[var(--nx-black)] px-2.5 py-1 text-xs font-medium text-white">MODO + Galicia</span>
+          <span class="rounded-full bg-[var(--nx-accent-mint)] px-2.5 py-1 text-xs font-semibold text-[var(--nx-black)]">Cuenta DNI</span>
+          <span class="rounded-full bg-[var(--nx-grey-100)] px-2.5 py-1 text-xs font-medium text-[var(--nx-black)]">Efectivo</span>
+          <span class="rounded-full bg-[var(--nx-grey-100)] px-2.5 py-1 text-xs font-medium text-[var(--nx-black)]">Mercado Pago</span>
+        </span>
+      </span>
+    `,
+  },
+  {
+    step: 2,
+    badge: "Paso 2",
+    title: "Mirá los mejores % cerca tuyo hoy",
+    description:
+      "El mapa se filtra automáticamente al día de hoy y colorea cada local según tu mejor descuento disponible.",
+    visualHtml: `
+      <span class="flex flex-col justify-center gap-2 rounded-xl bg-white p-4 border border-[var(--nx-border-primary)] shadow-sm h-full">
+        <span class="flex items-center justify-between rounded-lg bg-[var(--nx-grey-100)] px-3 py-2 text-xs">
+          <span class="font-medium text-[var(--nx-black)]">Vicente López · Almacén</span>
+          <span class="rounded-full bg-[#16a34a] px-2 py-0.5 text-[11px] font-semibold text-white">35%</span>
+        </span>
+        <span class="flex items-center justify-between rounded-lg bg-[var(--nx-grey-100)] px-3 py-2 text-xs">
+          <span class="font-medium text-[var(--nx-black)]">Palermo · Súper</span>
+          <span class="rounded-full bg-[#00b87c] px-2 py-0.5 text-[11px] font-semibold text-white">25% +2</span>
+        </span>
+        <span class="flex items-center justify-between rounded-lg bg-[var(--nx-grey-100)] px-3 py-2 text-xs">
+          <span class="font-medium text-[var(--nx-black)]">San Martín · Verdulería</span>
+          <span class="rounded-full bg-[#f59e0b] px-2 py-0.5 text-[11px] font-semibold text-[var(--nx-black)]">15%</span>
+        </span>
+      </span>
+    `,
+  },
+  {
+    step: 3,
+    badge: "Paso 3",
+    title: "Confirmá y compartí promos del barrio",
+    description:
+      "Al pasar por caja validás si el descuento siguió activo con un toque o sumás un comercio nuevo en segundos.",
+    visualHtml: `
+      <span class="flex flex-col justify-center gap-2.5 rounded-xl bg-white p-4 border border-[var(--nx-border-primary)] shadow-sm h-full">
+        <span class="text-xs font-medium text-[var(--nx-black)]">¿Está disponible este descuento?</span>
+        <span class="flex items-center gap-2">
+          <span class="rounded-full bg-[var(--nx-accent-mint)] px-3 py-1 text-xs font-semibold text-[var(--nx-black)]">👍 Sí, vigente</span>
+          <span class="rounded-full bg-[var(--nx-grey-100)] px-3 py-1 text-xs font-medium text-[var(--nx-text-secondary)]">👎 Venció</span>
+        </span>
+        <span class="text-[11px] text-[var(--nx-text-secondary)]">+ Agregar cartel del barrio</span>
+      </span>
+    `,
+  },
+];
+
+export function renderHowItWorksSection(): string {
+  return `
+    <section id="como-funciona" class="padding-section-medium">
+      <div class="padding-global">
+        <div class="container-large flex flex-col gap-12">
+          <div class="flex flex-col items-center text-center gap-4 max-w-[42rem] mx-auto reveal">
+            <span class="tag-item tag-item--light">Cómo funciona</span>
+            <h2>Empezá en 3 simples pasos.</h2>
+            <p class="m-0 max-w-[30rem] text-[var(--nx-text-secondary)]">
+              Sin formularios eternos ni vinculaciones bancarias: en menos de un minuto sabés dónde
+              ahorrar hoy.
+            </p>
+          </div>
+
+          <div class="works_shell reveal" id="how-it-works-shell">
+            <div class="works_panels">
+              ${steps
+                .map(
+                  (item, index) => `
+                <button
+                  type="button"
+                  class="works_step ${index === 0 ? "is-active" : ""}"
+                  data-step="${item.step}"
+                  aria-pressed="${index === 0 ? "true" : "false"}"
+                >
+                  <span class="flex flex-col justify-between gap-8 min-w-0 flex-1">
+                    <span class="tag-item tag-item--mint w-fit">${item.badge}</span>
+                    <span class="flex flex-col gap-2">
+                      <span class="text-xl sm:text-2xl font-medium tracking-[-0.03em] text-[var(--nx-black)] leading-snug">
+                        ${item.title}
+                      </span>
+                      <span class="text-sm text-[var(--nx-text-secondary)] leading-relaxed">
+                        ${item.description}
+                      </span>
+                    </span>
+                  </span>
+
+                  <span class="works_visual">
+                    ${item.visualHtml}
+                  </span>
+                </button>
+              `,
+                )
+                .join("")}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  `;
+}
