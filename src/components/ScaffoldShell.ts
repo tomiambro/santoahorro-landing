@@ -41,8 +41,8 @@ export function renderScaffoldShell(): string {
               <span>santoahorro.ar</span>
             </a>
 
-            <div class="flex items-center gap-3">
-              <span class="tag-item">Beta · Próximamente</span>
+            <div class="flex items-center gap-3 shrink-0">
+              <span class="tag-item whitespace-nowrap">Beta 2026</span>
             </div>
           </div>
         </div>
@@ -90,45 +90,45 @@ export function renderScaffoldShell(): string {
                 </div>
 
                 <div
-                  class="rounded-[1.25rem] border border-white/15 bg-white/[0.06] p-6 backdrop-blur-sm"
+                  class="rounded-[1.25rem] border border-white/15 bg-white/[0.06] p-5 sm:p-6 backdrop-blur-sm"
                   aria-label="Vista previa del mapa de descuentos"
                 >
-                  <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                  <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
                     <span class="text-xs uppercase tracking-[0.12em] text-[var(--nx-grey-200)]">
                       Activos hoy · CABA &amp; Zona Norte
                     </span>
-                    <span class="rounded-full bg-[var(--nx-accent-mint)] px-2.5 py-1 text-[11px] font-semibold text-[var(--nx-black)]">
+                    <span class="shrink-0 whitespace-nowrap rounded-full bg-[var(--nx-accent-mint)] px-2.5 py-1 text-[11px] font-semibold text-[var(--nx-black)]">
                       100% gratis
                     </span>
                   </div>
 
                   <div class="mt-5 grid gap-3">
-                    <div class="flex items-center justify-between rounded-xl bg-white/[0.06] px-4 py-3 border border-white/10">
+                    <div class="flex items-center justify-between gap-3 rounded-xl bg-white/[0.06] px-4 py-3 border border-white/10">
                       <div>
                         <p class="m-0 text-sm font-medium text-white">MODO · Galicia</p>
                         <p class="m-0 text-xs text-[var(--nx-grey-200)]">Supermercados adheridos</p>
                       </div>
-                      <span class="rounded-full bg-[var(--nx-accent-mint)] px-3 py-1 text-xs font-semibold text-[var(--nx-black)]">
+                      <span class="shrink-0 whitespace-nowrap rounded-full bg-[var(--nx-accent-mint)] px-3 py-1 text-xs font-semibold text-[var(--nx-black)]">
                         25% OFF
                       </span>
                     </div>
 
-                    <div class="flex items-center justify-between rounded-xl bg-white/[0.06] px-4 py-3 border border-white/10">
+                    <div class="flex items-center justify-between gap-3 rounded-xl bg-white/[0.06] px-4 py-3 border border-white/10">
                       <div>
                         <p class="m-0 text-sm font-medium text-white">Cuenta DNI</p>
                         <p class="m-0 text-xs text-[var(--nx-grey-200)]">Comercios de cercanía</p>
                       </div>
-                      <span class="rounded-full bg-white px-3 py-1 text-xs font-semibold text-[var(--nx-black)]">
+                      <span class="shrink-0 whitespace-nowrap rounded-full bg-white px-3 py-1 text-xs font-semibold text-[var(--nx-black)]">
                         20% OFF
                       </span>
                     </div>
 
-                    <div class="flex items-center justify-between rounded-xl bg-white/[0.06] px-4 py-3 border border-white/10">
+                    <div class="flex items-center justify-between gap-3 rounded-xl bg-white/[0.06] px-4 py-3 border border-white/10">
                       <div>
                         <p class="m-0 text-sm font-medium text-white">Efectivo · Verdulería</p>
                         <p class="m-0 text-xs text-[var(--nx-grey-200)]">Validado por vecinos</p>
                       </div>
-                      <span class="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white">
+                      <span class="shrink-0 whitespace-nowrap rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white">
                         15% OFF
                       </span>
                     </div>
