@@ -1,0 +1,246 @@
+export function renderFeaturesSection(): string {
+  return `
+    <section id="funciones" class="padding-section-medium">
+      <div class="padding-global">
+        <div class="container-large flex flex-col gap-12">
+          <div class="flex flex-col items-center text-center gap-4 max-w-[44rem] mx-auto reveal">
+            <span class="tag-item tag-item--light">Funciones</span>
+            <h2>Pensado para ahorrar<br />sin hacer cuentas.</h2>
+            <p class="m-0 max-w-[32rem] text-[var(--nx-text-secondary)]">
+              Todo lo necesario para saber dónde y cómo pagar hoy, en una interfaz rápida que
+              arranca en segundos sin pedirte cuenta.
+            </p>
+          </div>
+
+          <div class="features_bento">
+            <!-- Card 1: Full-width horizontal -->
+            <article class="features_card features_card--wide reveal">
+              <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-center">
+                <div class="feature_visual flex flex-col gap-4">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="rounded-full bg-[var(--nx-black)] px-3 py-1 text-xs font-medium text-white">
+                      MODO + Galicia
+                    </span>
+                    <span class="rounded-full bg-white px-3 py-1 text-xs font-medium text-[var(--nx-black)] border border-[var(--nx-border-primary)]">
+                      Cuenta DNI
+                    </span>
+                    <span class="rounded-full bg-white px-3 py-1 text-xs font-medium text-[var(--nx-black)] border border-[var(--nx-border-primary)]">
+                      Efectivo
+                    </span>
+                  </div>
+
+                  <div class="grid gap-2.5">
+                    <div class="flex items-center justify-between gap-3 rounded-2xl bg-white p-3.5 shadow-sm border border-[var(--nx-border-primary)]">
+                      <div class="min-w-0">
+                        <p class="m-0 text-sm font-medium text-[var(--nx-black)] truncate">
+                          Supermercado Coto · Caballito
+                        </p>
+                        <p class="m-0 text-xs text-[var(--nx-text-secondary)]">
+                          MODO Galicia · Tope $10.000 / semana
+                        </p>
+                      </div>
+                      <span class="shrink-0 rounded-full bg-[var(--nx-accent-mint)] px-3 py-1 text-xs font-semibold text-[var(--nx-black)]">
+                        25% OFF
+                      </span>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3 rounded-2xl bg-white p-3.5 shadow-sm border border-[var(--nx-border-primary)]">
+                      <div class="min-w-0">
+                        <p class="m-0 text-sm font-medium text-[var(--nx-black)] truncate">
+                          Carnicería Don Julio · San Martín
+                        </p>
+                        <p class="m-0 text-xs text-[var(--nx-text-secondary)]">
+                          Cuenta DNI · Sábados · Tope $6.000
+                        </p>
+                      </div>
+                      <span class="shrink-0 rounded-full bg-[#e8f8ee] px-3 py-1 text-xs font-semibold text-[#14532d]">
+                        35% OFF
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col items-start gap-4 p-2 sm:p-4 lg:p-6">
+                  <span class="icon_badge" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
+                      <line x1="9" x2="9" y1="3" y2="18" />
+                      <line x1="15" x2="15" y1="6" y2="21" />
+                    </svg>
+                  </span>
+                  <h3 class="text-2xl sm:text-3xl font-medium tracking-[-0.03em] text-[var(--nx-black)]">
+                    Mapa &ldquo;Activos hoy&rdquo;
+                  </h3>
+                  <p class="m-0 text-[var(--nx-text-secondary)] leading-relaxed">
+                    Abrís la app y ves directamente los locales con promos vigentes hoy para tus
+                    billeteras y bancos guardados. Cada pin muestra el mejor porcentaje de tu stack
+                    y cuántas promos extra tiene ese comercio.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 2: Half-width -->
+            <article class="features_card flex flex-col justify-between gap-6 reveal">
+              <div class="feature_visual flex flex-col gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="rounded-full bg-[#e6f9f1] px-2.5 py-1 text-[11px] font-semibold text-[#066e4b]">
+                    Oficial / Banco
+                  </span>
+                  <span class="rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-[var(--nx-black)] border border-[var(--nx-border-primary)]">
+                    Comunidad
+                  </span>
+                  <span class="rounded-full bg-[var(--nx-accent-mint)] px-2.5 py-1 text-[11px] font-semibold text-[var(--nx-black)]">
+                    Verificado / Comercio
+                  </span>
+                </div>
+
+                <div class="rounded-2xl bg-white p-4 shadow-sm border border-[var(--nx-border-primary)]">
+                  <p class="m-0 text-sm font-medium text-[var(--nx-black)]">
+                    ¿Está disponible este descuento?
+                  </p>
+                  <p class="mt-1 mb-3 text-xs text-[var(--nx-text-secondary)]">
+                    Verdulería La Esquina · 15% en Efectivo todos los días
+                  </p>
+                  <div class="flex items-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--nx-black)] px-3 py-1.5 text-xs font-medium text-white">
+                      👍 Sí (18)
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--nx-grey-100)] px-3 py-1.5 text-xs font-medium text-[var(--nx-text-secondary)]">
+                      👎 No (1)
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-col items-start gap-3 px-2 pb-2">
+                <span class="icon_badge" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10Z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                </span>
+                <h3 class="text-2xl font-medium tracking-[-0.03em] text-[var(--nx-black)]">
+                  Validado por la comunidad
+                </h3>
+                <p class="m-0 text-sm sm:text-base text-[var(--nx-text-secondary)] leading-relaxed">
+                  Estilo Waze para descuentos del barrio: cualquier comprador puede sumar un cartel
+                  de efectivo o confirmar si una promo sigue vigente. Si junta reportes negativos,
+                  se oculta sola.
+                </p>
+              </div>
+            </article>
+
+            <!-- Card 3: Half-width -->
+            <article class="features_card flex flex-col justify-between gap-6 reveal">
+              <div class="feature_visual flex flex-col gap-3">
+                <div class="rounded-2xl bg-white p-4 shadow-sm border border-[var(--nx-border-primary)]">
+                  <div class="flex items-center justify-between gap-2 border-b border-[var(--nx-border-primary)] pb-2.5 mb-3">
+                    <span class="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--nx-black)]">
+                      Mi lista · 4 ítems
+                    </span>
+                    <span class="text-[11px] text-[var(--nx-text-secondary)]">
+                      Sin cuenta · En tu celu
+                    </span>
+                  </div>
+                  <ul class="m-0 p-0 list-none flex flex-col gap-2 text-xs sm:text-sm">
+                    <li class="flex items-center gap-2.5 text-[var(--nx-grey-300)] line-through">
+                      <span class="inline-flex h-4 w-4 items-center justify-center rounded bg-[var(--nx-accent-mint)] text-[10px] text-[var(--nx-black)] no-underline font-bold">✓</span>
+                      <span>Tomates perita (verdulería)</span>
+                    </li>
+                    <li class="flex items-center gap-2.5 text-[var(--nx-black)]">
+                      <span class="h-4 w-4 rounded border border-[#d0d5dd] shrink-0"></span>
+                      <span>Leche descremada x4</span>
+                    </li>
+                    <li class="flex items-center gap-2.5 text-[var(--nx-black)]">
+                      <span class="h-4 w-4 rounded border border-[#d0d5dd] shrink-0"></span>
+                      <span>Asado / vacío (carnicería)</span>
+                    </li>
+                    <li class="flex items-center gap-2.5 text-[var(--nx-black)]">
+                      <span class="h-4 w-4 rounded border border-[#d0d5dd] shrink-0"></span>
+                      <span>Pan lactal integral</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="flex flex-col items-start gap-3 px-2 pb-2">
+                <span class="icon_badge" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 11l3 3L22 4" />
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                  </svg>
+                </span>
+                <h3 class="text-2xl font-medium tracking-[-0.03em] text-[var(--nx-black)]">
+                  Lista de compras minimalista
+                </h3>
+                <p class="m-0 text-sm sm:text-base text-[var(--nx-text-secondary)] leading-relaxed">
+                  Un bloc rápido para anotar lo que te falta antes de salir, listo aunque estés sin
+                  señal en la góndola. Si iniciás sesión con Google, se sincroniza entre dispositivos.
+                </p>
+              </div>
+            </article>
+
+            <!-- Card 4: Full-width horizontal -->
+            <article class="features_card features_card--wide reveal">
+              <div class="grid gap-6 lg:grid-cols-2 lg:items-center">
+                <div class="feature_visual flex flex-col items-center justify-center gap-4">
+                  <div class="w-full max-w-[21rem] rounded-2xl bg-white p-4 shadow-sm border border-[var(--nx-border-primary)]">
+                    <div class="flex items-center justify-between border-b border-[var(--nx-border-primary)] pb-3 mb-3">
+                      <span class="text-xs font-semibold text-[var(--nx-black)]">Tus preferencias</span>
+                      <span class="rounded-full bg-[var(--nx-accent-mint)] px-2.5 py-0.5 text-[10px] font-semibold text-[var(--nx-black)]">
+                        Solo etiquetas
+                      </span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 text-xs font-medium">
+                      <div class="rounded-xl bg-[var(--nx-black)] text-white px-3 py-2 flex items-center justify-between">
+                        <span>MODO</span>
+                        <span class="text-[var(--nx-accent-mint)]">✓</span>
+                      </div>
+                      <div class="rounded-xl bg-[var(--nx-black)] text-white px-3 py-2 flex items-center justify-between">
+                        <span>Galicia</span>
+                        <span class="text-[var(--nx-accent-mint)]">✓</span>
+                      </div>
+                      <div class="rounded-xl bg-[var(--nx-grey-100)] text-[var(--nx-black)] px-3 py-2 flex items-center justify-between">
+                        <span>Cuenta DNI</span>
+                        <span>✓</span>
+                      </div>
+                      <div class="rounded-xl bg-[var(--nx-grey-100)] text-[var(--nx-black)] px-3 py-2 flex items-center justify-between">
+                        <span>Efectivo</span>
+                        <span>✓</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-xs font-medium text-[var(--nx-black)] border border-[var(--nx-border-primary)] shadow-sm">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                    </svg>
+                    <span>Sin CBU, sin tarjetas, sin claves bancarias</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col items-start gap-4 p-2 sm:p-4 lg:p-6">
+                  <span class="icon_badge" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                  </span>
+                  <h3 class="text-2xl sm:text-3xl font-medium tracking-[-0.03em] text-[var(--nx-black)]">
+                    Privacidad primero, sin cuentas obligatorias
+                  </h3>
+                  <p class="m-0 text-[var(--nx-text-secondary)] leading-relaxed">
+                    Podés navegar todo el mapa sin registrarte. Cuando elegís tus medios de pago con
+                    Google, los guardamos únicamente como preferencias visuales—nunca vinculamos
+                    bancos ni datos financieros reales.
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  `;
+}
