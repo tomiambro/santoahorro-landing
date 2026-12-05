@@ -8,7 +8,7 @@ export function renderHeroSection(): string {
       <div class="hero_body">
         <div class="padding-global">
           <div class="container-large">
-            <div class="grid gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
+            <div class="grid grid-cols-1 gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
               <div class="flex flex-col items-start gap-6">
                 <div class="tag-item">
                   <span>Próximamente · CABA, San Martín y Vicente López</span>
@@ -144,7 +144,7 @@ export function renderHeroSection(): string {
                   <div class="hero-float-card hero-float-card--right p-3.5">
                     <div class="flex items-center justify-between gap-2">
                       <span class="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#505050]">Comunidad</span>
-                      <span class="rounded-full bg-[#a0f4d8] px-2 py-0.5 text-[10px] font-semibold text-[#131313]">96% OK</span>
+                      <span class="shrink-0 whitespace-nowrap rounded-full bg-[#a0f4d8] px-2 py-0.5 text-[10px] font-semibold text-[#131313]">96% OK</span>
                     </div>
                     <p class="mt-1.5 mb-0 text-xs font-semibold text-[#131313] leading-snug">
                       ¿Está disponible este descuento?

@@ -15,7 +15,7 @@ export function renderFeaturesSection(): string {
           <div class="features_bento">
             <!-- Card 1: Full-width horizontal -->
             <article class="features_card features_card--wide reveal">
-              <div class="grid gap-6 lg:grid-cols-2 lg:items-center">
+              <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-center">
                 <div class="feature_visual flex flex-col gap-4">
                   <div class="flex flex-wrap items-center gap-2">
                     <span class="rounded-full bg-[var(--nx-black)] px-3 py-1 text-xs font-medium text-white">

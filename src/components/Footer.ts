@@ -52,13 +52,13 @@ export function renderFooter(): string {
             </div>
           </div>
 
-          <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between border-t border-white/10 pt-10">
+          <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between border-t border-white/10 pt-10">
             <div class="flex items-center gap-3 sm:gap-5 min-w-0">
               <span
-                class="inline-flex h-11 w-11 sm:h-16 sm:w-16 items-center justify-center rounded-2xl bg-[var(--nx-accent-mint)] text-[var(--nx-black)] shrink-0"
+                class="inline-flex h-11 w-11 sm:h-14 sm:w-14 items-center justify-center rounded-2xl bg-[var(--nx-accent-mint)] text-[var(--nx-black)] shrink-0"
                 aria-hidden="true"
               >
-                <svg class="h-6 w-6 sm:h-9 sm:w-9" viewBox="0 0 24 24" fill="none">
+                <svg class="h-6 w-6 sm:h-8 sm:w-8" viewBox="0 0 24 24" fill="none">
                   <path
                     d="M12 3C8.134 3 5 6.134 5 10c0 5.25 7 11.5 7 11.5s7-6.25 7-11.5c0-3.866-3.134-7-7-7Z"
                     fill="currentColor"
@@ -66,7 +66,7 @@ export function renderFooter(): string {
                   <circle cx="12" cy="10" r="2.75" fill="#131313" />
                 </svg>
               </span>
-              <span class="footer_wordmark truncate">santoahorro</span>
+              <span class="footer_wordmark">santoahorro</span>
             </div>
 
             <div class="text-xs sm:text-sm text-[var(--nx-grey-200)] shrink-0">

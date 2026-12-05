@@ -108,7 +108,7 @@ export function renderWaitlistSection(): string {
             data-active-role="comprador"
             class="waitlist_card reveal"
           >
-            <div class="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+            <div class="grid grid-cols-1 gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
               <div class="flex flex-col items-start gap-4">
                 <span class="tag-item tag-item--mint">Acceso anticipado</span>
                 <h2 class="text-3xl sm:text-4xl font-medium tracking-[-0.04em] text-[var(--nx-black)]">

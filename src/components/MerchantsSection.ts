@@ -4,11 +4,13 @@ export function renderMerchantsSection(): string {
       <div class="padding-global">
         <div class="container-large">
           <div class="merchants_banner reveal">
-            <div class="grid gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-center">
-              <div class="flex flex-col items-start gap-5">
+            <div class="grid grid-cols-1 gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-center">
+              <div class="flex flex-col items-start gap-5 min-w-0">
                 <span class="tag-item">Para comercios · 100% gratis</span>
-                <h2 class="text-white text-3xl sm:text-4xl lg:text-5xl">¿Tenés un comercio en el barrio?</h2>
-                <p class="m-0 max-w-[36rem] text-[var(--nx-grey-200)] leading-relaxed">
+                <h2 class="text-white text-2xl sm:text-4xl lg:text-5xl leading-tight">
+                  ¿Tenés un comercio en el barrio?
+                </h2>
+                <p class="m-0 max-w-[36rem] text-sm sm:text-base text-[var(--nx-grey-200)] leading-relaxed">
                   Almacenes, verdulerías, carnicerías, autoservicios chinos y dietéticas de CABA,
                   San Martín y Vicente López pueden publicar sus promos en efectivo, transferencia o
                   billeteras digitales y obtener el sello <strong class="text-white font-medium">Verificado / Comercio</strong> sin abonos ni comisiones.
@@ -21,7 +23,7 @@ export function renderMerchantsSection(): string {
                     data-select-role="vendedor"
                     class="button-icon"
                   >
-                    <span>Soy comercio — Sumar mi local</span>
+                    <span>Sumar mi comercio</span>
                     <span class="button-icon_circle" aria-hidden="true">
                       <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
                         <path
