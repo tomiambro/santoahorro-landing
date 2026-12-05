@@ -1,0 +1,26 @@
+{
+  "name": "santoahorro-landing",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "cf:dev": "wrangler pages dev dist --port 8788"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250501.0",
+    "@eslint/js": "^9.26.0",
+    "@tailwindcss/vite": "^4.1.5",
+    "@types/node": "^22.15.0",
+    "eslint": "^9.26.0",
+    "globals": "^17.15.0",
+    "tailwindcss": "^4.1.5",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.32.0",
+    "vite": "^6.3.5"
+  }
+}
