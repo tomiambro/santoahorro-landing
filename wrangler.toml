@@ -1,0 +1,9 @@
+name = "santoahorro-landing"
+compatibility_date = "2026-04-01"
+pages_build_output_dir = "dist"
+
+# Cloudflare D1 binding for waitlist capture will be enabled in PER-156:
+# [[d1_databases]]
+# binding = "WAITLIST_DB"
+# database_name = "santoahorro-waitlist"
+# database_id = ""
