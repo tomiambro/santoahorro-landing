@@ -5,7 +5,7 @@ export function renderFeaturesSection(): string {
         <div class="container-large flex flex-col gap-12">
           <div class="flex flex-col items-center text-center gap-4 max-w-[44rem] mx-auto reveal">
             <span class="tag-item tag-item--light">Funciones</span>
-            <h2>Pensado para ahorrar<br />sin hacer cuentas.</h2>
+            <h2>Pensado para ahorrar<br />sin hacer cuentas</h2>
             <p class="m-0 max-w-[32rem] text-[var(--nx-text-secondary)]">
               Todo lo necesario para saber dónde y cómo pagar hoy, en una interfaz rápida que
               arranca en segundos sin pedirte cuenta.
@@ -16,23 +16,25 @@ export function renderFeaturesSection(): string {
             <!-- Card 1: Full-width horizontal -->
             <article class="features_card features_card--wide reveal">
               <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-center">
-                <div class="feature_visual flex flex-col gap-4">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="rounded-full bg-[var(--nx-black)] px-3 py-1 text-xs font-medium text-white">
+                <div class="feature_visual mockup-static flex flex-col gap-3.5 min-w-0 w-full" aria-hidden="true">
+                  <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--nx-text-secondary)]">
+                    <span class="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--nx-black)]">
+                      Tus medios:
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 font-medium text-[var(--nx-black)]">
+                      <span class="h-1.5 w-1.5 rounded-full bg-[var(--nx-hero-green-mid)]"></span>
                       MODO + Galicia
                     </span>
-                    <span class="rounded-full bg-white px-3 py-1 text-xs font-medium text-[var(--nx-black)] border border-[var(--nx-border-primary)]">
-                      Cuenta DNI
-                    </span>
-                    <span class="rounded-full bg-white px-3 py-1 text-xs font-medium text-[var(--nx-black)] border border-[var(--nx-border-primary)]">
-                      Efectivo
-                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span>Cuenta DNI</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Efectivo</span>
                   </div>
 
-                  <div class="grid gap-2.5">
-                    <div class="flex items-center justify-between gap-3 rounded-2xl bg-white p-3.5 shadow-sm border border-[var(--nx-border-primary)]">
+                  <div class="grid grid-cols-1 gap-2.5 w-full min-w-0">
+                    <div class="flex items-center justify-between gap-2.5 rounded-2xl bg-white p-3.5 shadow-sm border border-[var(--nx-border-primary)] min-w-0">
                       <div class="min-w-0">
-                        <p class="m-0 text-sm font-medium text-[var(--nx-black)] truncate">
+                        <p class="m-0 text-sm font-medium text-[var(--nx-black)] leading-snug">
                           Supermercado Coto · Caballito
                         </p>
                         <p class="m-0 text-xs text-[var(--nx-text-secondary)]">
@@ -73,7 +75,7 @@ export function renderFeaturesSection(): string {
                   </h3>
                   <p class="m-0 text-[var(--nx-text-secondary)] leading-relaxed">
                     Abrís la app y ves directamente los locales con promos vigentes hoy para tus
-                    billeteras y bancos guardados. Cada pin muestra el mejor porcentaje de tu stack
+                    billeteras y bancos guardados. Cada pin muestra el mejor porcentaje para tus medios de pago
                     y cuántas promos extra tiene ese comercio.
                   </p>
                 </div>
@@ -82,33 +84,41 @@ export function renderFeaturesSection(): string {
 
             <!-- Card 2: Half-width -->
             <article class="features_card flex flex-col justify-between gap-6 reveal">
-              <div class="feature_visual flex flex-col gap-3">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="rounded-full bg-[#e6f9f1] px-2.5 py-1 text-[11px] font-semibold text-[#066e4b]">
+              <div class="feature_visual mockup-static flex flex-col gap-3 min-w-0 w-full" aria-hidden="true">
+                <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-medium text-[var(--nx-text-secondary)]">
+                  <span class="inline-flex items-center gap-1.5 text-[#066e4b]">
+                    <span class="h-1.5 w-1.5 rounded-full bg-[#0a9268]"></span>
                     Oficial / Banco
                   </span>
-                  <span class="rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-[var(--nx-black)] border border-[var(--nx-border-primary)]">
-                    Comunidad
-                  </span>
-                  <span class="rounded-full bg-[var(--nx-accent-mint)] px-2.5 py-1 text-[11px] font-semibold text-[var(--nx-black)]">
+                  <span aria-hidden="true">·</span>
+                  <span>Comunidad</span>
+                  <span aria-hidden="true">·</span>
+                  <span class="inline-flex items-center gap-1.5 font-semibold text-[var(--nx-black)]">
+                    <span class="h-1.5 w-1.5 rounded-full bg-[var(--nx-accent-mint-strong)]"></span>
                     Verificado / Comercio
                   </span>
                 </div>
 
-                <div class="rounded-2xl bg-white p-4 shadow-sm border border-[var(--nx-border-primary)]">
-                  <p class="m-0 text-sm font-medium text-[var(--nx-black)]">
-                    ¿Está disponible este descuento?
-                  </p>
+                <div class="rounded-2xl bg-white p-4 shadow-sm border border-[var(--nx-border-primary)] min-w-0">
+                  <div class="flex items-start justify-between gap-2">
+                    <p class="m-0 text-sm font-medium text-[var(--nx-black)]">
+                      Verdulería La Esquina
+                    </p>
+                    <span class="text-[11px] font-semibold text-[#066e4b] whitespace-nowrap">
+                      Vigente hoy
+                    </span>
+                  </div>
                   <p class="mt-1 mb-3 text-xs text-[var(--nx-text-secondary)]">
-                    Verdulería La Esquina · 15% en Efectivo todos los días
+                    15% en Efectivo todos los días · Validación comunitaria
                   </p>
-                  <div class="flex items-center gap-2">
-                    <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--nx-black)] px-3 py-1.5 text-xs font-medium text-white">
-                      👍 Sí (18)
-                    </span>
-                    <span class="inline-flex items-center gap-1.5 rounded-full bg-[var(--nx-grey-100)] px-3 py-1.5 text-xs font-medium text-[var(--nx-text-secondary)]">
-                      👎 No (1)
-                    </span>
+                  <div class="flex flex-col gap-1.5">
+                    <div class="h-2 w-full overflow-hidden rounded-full bg-[var(--nx-grey-100)]">
+                      <div class="h-full w-[95%] rounded-full bg-[var(--nx-hero-green-mid)]"></div>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                      <span class="font-medium text-[var(--nx-black)]">95% confirmado (18 de 19 vecinos)</span>
+                      <span class="text-[var(--nx-text-secondary)]">Último reporte: hace 2 h</span>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -133,7 +143,7 @@ export function renderFeaturesSection(): string {
 
             <!-- Card 3: Half-width -->
             <article class="features_card flex flex-col justify-between gap-6 reveal">
-              <div class="feature_visual flex flex-col gap-3">
+              <div class="feature_visual mockup-static flex flex-col gap-3 min-w-0 w-full" aria-hidden="true">
                 <div class="rounded-2xl bg-white p-4 shadow-sm border border-[var(--nx-border-primary)]">
                   <div class="flex items-center justify-between gap-2 border-b border-[var(--nx-border-primary)] pb-2.5 mb-3">
                     <span class="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--nx-black)]">
@@ -149,15 +159,15 @@ export function renderFeaturesSection(): string {
                       <span>Tomates perita (verdulería)</span>
                     </li>
                     <li class="flex items-center gap-2.5 text-[var(--nx-black)]">
-                      <span class="h-4 w-4 rounded border border-[#d0d5dd] shrink-0"></span>
+                      <span class="h-2 w-2 rounded-full bg-[#cbd5e1] shrink-0"></span>
                       <span>Leche descremada x4</span>
                     </li>
                     <li class="flex items-center gap-2.5 text-[var(--nx-black)]">
-                      <span class="h-4 w-4 rounded border border-[#d0d5dd] shrink-0"></span>
+                      <span class="h-2 w-2 rounded-full bg-[#cbd5e1] shrink-0"></span>
                       <span>Asado / vacío (carnicería)</span>
                     </li>
                     <li class="flex items-center gap-2.5 text-[var(--nx-black)]">
-                      <span class="h-4 w-4 rounded border border-[#d0d5dd] shrink-0"></span>
+                      <span class="h-2 w-2 rounded-full bg-[#cbd5e1] shrink-0"></span>
                       <span>Pan lactal integral</span>
                     </li>
                   </ul>
@@ -183,8 +193,8 @@ export function renderFeaturesSection(): string {
 
             <!-- Card 4: Full-width horizontal -->
             <article class="features_card features_card--wide reveal">
-              <div class="grid gap-6 lg:grid-cols-2 lg:items-center">
-                <div class="feature_visual flex flex-col items-center justify-center gap-4">
+              <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-center">
+                <div class="feature_visual mockup-static flex flex-col items-center justify-center gap-4 min-w-0 w-full" aria-hidden="true">
                   <div class="w-full max-w-[21rem] rounded-2xl bg-white p-4 shadow-sm border border-[var(--nx-border-primary)]">
                     <div class="flex items-center justify-between border-b border-[var(--nx-border-primary)] pb-3 mb-3">
                       <span class="text-xs font-semibold text-[var(--nx-black)]">Tus preferencias</span>

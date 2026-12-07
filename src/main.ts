@@ -32,10 +32,29 @@ if (root) {
     }
   });
 
-  // 2. Interactive 3-step How-It-Works panel
+  // 2. Interactive 3-step How-It-Works panel (desktop >= 992px only; mobile stacked steps are static)
+  const desktopWorksMedia = window.matchMedia("(min-width: 992px)");
   const stepButtons = Array.from(root.querySelectorAll<HTMLButtonElement>(".works_step"));
+
+  const syncWorksSteps = () => {
+    const isDesktop = desktopWorksMedia.matches;
+    for (const btn of stepButtons) {
+      if (isDesktop) {
+        btn.removeAttribute("tabindex");
+        btn.setAttribute("aria-pressed", String(btn.classList.contains("is-active")));
+      } else {
+        btn.setAttribute("tabindex", "-1");
+        btn.removeAttribute("aria-pressed");
+      }
+    }
+  };
+
+  syncWorksSteps();
+  desktopWorksMedia.addEventListener("change", syncWorksSteps);
+
   for (const btn of stepButtons) {
     btn.addEventListener("click", () => {
+      if (!desktopWorksMedia.matches) return;
       for (const other of stepButtons) {
         const isTarget = other === btn;
         other.classList.toggle("is-active", isTarget);

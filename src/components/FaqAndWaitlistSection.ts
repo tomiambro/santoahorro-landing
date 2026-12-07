@@ -51,7 +51,7 @@ export function renderFaqSection(): string {
           <div class="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
             <div class="flex flex-col items-start gap-4 reveal">
               <span class="tag-item tag-item--light">Preguntas frecuentes</span>
-              <h2>Respuestas claras antes de salir.</h2>
+              <h2>Respuestas claras antes de salir</h2>
               <p class="m-0 text-[var(--nx-text-secondary)] max-w-[26rem]">
                 Todo lo que necesitás saber sobre privacidad, cobertura inicial y cómo cuidamos la
                 vigencia de cada promo.
@@ -112,7 +112,7 @@ export function renderWaitlistSection(): string {
               <div class="flex flex-col items-start gap-4">
                 <span class="tag-item tag-item--mint">Acceso anticipado</span>
                 <h2 class="text-3xl sm:text-4xl font-medium tracking-[-0.04em] text-[var(--nx-black)]">
-                  Sumate a la lista de espera.
+                  Sumate a la lista de espera
                 </h2>
                 <p class="m-0 text-sm sm:text-base text-[var(--nx-text-secondary)] leading-relaxed">
                   Avisamos por orden de barrio cuando abramos la beta en CABA, San Martín y Vicente
