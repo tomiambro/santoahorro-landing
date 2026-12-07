@@ -46,9 +46,9 @@ export function renderFeaturesSection(): string {
                       </span>
                     </div>
 
-                    <div class="flex items-center justify-between gap-3 rounded-2xl bg-white p-3.5 shadow-sm border border-[var(--nx-border-primary)]">
+                    <div class="flex items-center justify-between gap-2.5 rounded-2xl bg-white p-3.5 shadow-sm border border-[var(--nx-border-primary)] min-w-0">
                       <div class="min-w-0">
-                        <p class="m-0 text-sm font-medium text-[var(--nx-black)] truncate">
+                        <p class="m-0 text-sm font-medium text-[var(--nx-black)] leading-snug">
                           Carnicería Don Julio · San Martín
                         </p>
                         <p class="m-0 text-xs text-[var(--nx-text-secondary)]">
@@ -94,7 +94,7 @@ export function renderFeaturesSection(): string {
                   <span>Comunidad</span>
                   <span aria-hidden="true">·</span>
                   <span class="inline-flex items-center gap-1.5 font-semibold text-[var(--nx-black)]">
-                    <span class="h-1.5 w-1.5 rounded-full bg-[var(--nx-accent-mint-strong)]"></span>
+                    <span class="h-1.5 w-1.5 rounded-full bg-[var(--nx-hero-green-bright)]"></span>
                     Verificado / Comercio
                   </span>
                 </div>
@@ -155,19 +155,19 @@ export function renderFeaturesSection(): string {
                   </div>
                   <ul class="m-0 p-0 list-none flex flex-col gap-2 text-xs sm:text-sm">
                     <li class="flex items-center gap-2.5 text-[var(--nx-grey-300)] line-through">
-                      <span class="inline-flex h-4 w-4 items-center justify-center rounded bg-[var(--nx-accent-mint)] text-[10px] text-[var(--nx-black)] no-underline font-bold">✓</span>
+                      <span class="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[var(--nx-accent-mint)] text-[10px] text-[#066e4b] no-underline font-bold shrink-0">✓</span>
                       <span>Tomates perita (verdulería)</span>
                     </li>
                     <li class="flex items-center gap-2.5 text-[var(--nx-black)]">
-                      <span class="h-2 w-2 rounded-full bg-[#cbd5e1] shrink-0"></span>
+                      <span class="inline-flex h-4 w-4 items-center justify-center shrink-0"><span class="h-1.5 w-1.5 rounded-full bg-[#cbd5e1]"></span></span>
                       <span>Leche descremada x4</span>
                     </li>
                     <li class="flex items-center gap-2.5 text-[var(--nx-black)]">
-                      <span class="h-2 w-2 rounded-full bg-[#cbd5e1] shrink-0"></span>
+                      <span class="inline-flex h-4 w-4 items-center justify-center shrink-0"><span class="h-1.5 w-1.5 rounded-full bg-[#cbd5e1]"></span></span>
                       <span>Asado / vacío (carnicería)</span>
                     </li>
                     <li class="flex items-center gap-2.5 text-[var(--nx-black)]">
-                      <span class="h-2 w-2 rounded-full bg-[#cbd5e1] shrink-0"></span>
+                      <span class="inline-flex h-4 w-4 items-center justify-center shrink-0"><span class="h-1.5 w-1.5 rounded-full bg-[#cbd5e1]"></span></span>
                       <span>Pan lactal integral</span>
                     </li>
                   </ul>
@@ -198,31 +198,29 @@ export function renderFeaturesSection(): string {
                   <div class="w-full max-w-[21rem] rounded-2xl bg-white p-4 shadow-sm border border-[var(--nx-border-primary)]">
                     <div class="flex items-center justify-between border-b border-[var(--nx-border-primary)] pb-3 mb-3">
                       <span class="text-xs font-semibold text-[var(--nx-black)]">Tus preferencias</span>
-                      <span class="rounded-full bg-[var(--nx-accent-mint)] px-2.5 py-0.5 text-[10px] font-semibold text-[var(--nx-black)]">
-                        Solo etiquetas
-                      </span>
+                      <span class="text-[11px] font-medium text-[#066e4b]">Solo etiquetas</span>
                     </div>
                     <div class="grid grid-cols-2 gap-2 text-xs font-medium">
-                      <div class="rounded-xl bg-[var(--nx-black)] text-white px-3 py-2 flex items-center justify-between">
+                      <div class="rounded-lg bg-[var(--nx-grey-100)] text-[var(--nx-black)] px-3 py-2 flex items-center gap-2">
+                        <span class="h-1.5 w-1.5 rounded-full bg-[#0a9268] shrink-0"></span>
                         <span>MODO</span>
-                        <span class="text-[var(--nx-accent-mint)]">✓</span>
                       </div>
-                      <div class="rounded-xl bg-[var(--nx-black)] text-white px-3 py-2 flex items-center justify-between">
+                      <div class="rounded-lg bg-[var(--nx-grey-100)] text-[var(--nx-black)] px-3 py-2 flex items-center gap-2">
+                        <span class="h-1.5 w-1.5 rounded-full bg-[#14b885] shrink-0"></span>
                         <span>Galicia</span>
-                        <span class="text-[var(--nx-accent-mint)]">✓</span>
                       </div>
-                      <div class="rounded-xl bg-[var(--nx-grey-100)] text-[var(--nx-black)] px-3 py-2 flex items-center justify-between">
+                      <div class="rounded-lg bg-[var(--nx-grey-100)] text-[var(--nx-black)] px-3 py-2 flex items-center gap-2">
+                        <span class="h-1.5 w-1.5 rounded-full bg-[#16a34a] shrink-0"></span>
                         <span>Cuenta DNI</span>
-                        <span>✓</span>
                       </div>
-                      <div class="rounded-xl bg-[var(--nx-grey-100)] text-[var(--nx-black)] px-3 py-2 flex items-center justify-between">
+                      <div class="rounded-lg bg-[var(--nx-grey-100)] text-[var(--nx-black)] px-3 py-2 flex items-center gap-2">
+                        <span class="h-1.5 w-1.5 rounded-full bg-[#d97706] shrink-0"></span>
                         <span>Efectivo</span>
-                        <span>✓</span>
                       </div>
                     </div>
                   </div>
 
-                  <div class="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-xs font-medium text-[var(--nx-black)] border border-[var(--nx-border-primary)] shadow-sm">
+                  <div class="inline-flex items-center gap-2 text-xs font-medium text-[var(--nx-text-secondary)]">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
                     </svg>
