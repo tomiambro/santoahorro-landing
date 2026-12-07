@@ -6,12 +6,12 @@ export function renderImpactsSection(): string {
           <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between reveal">
             <div class="flex flex-col items-start gap-4">
               <span class="tag-item tag-item--light">El impacto</span>
-              <h2>Ahorro real.<br />En cada compra.</h2>
+              <h2>Ahorro real<br />en cada compra</h2>
             </div>
 
             <p class="m-0 max-w-[26rem] text-[var(--nx-text-secondary)]">
               Las promociones cambian según el día, el banco y el comercio. santoahorro.ar ordena
-              todo en un vistazo para que sepas exactamente cuánto ahorrás antes de pagar.
+              todo para que sepas exactamente cuánto ahorrás antes de pagar.
             </p>
           </div>
 
@@ -19,14 +19,17 @@ export function renderImpactsSection(): string {
             <!-- Column 1: Pill Card + Stat Card -->
             <div class="flex flex-col gap-6">
               <div class="impact_card flex flex-wrap items-center justify-between gap-3 reveal">
-                <div class="flex items-center gap-2">
-                  <span class="rounded-full bg-[var(--nx-accent-mint)] px-2.5 py-1 text-[11px] font-semibold text-[var(--nx-black)]">
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-[var(--nx-black)]">
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="h-1.5 w-1.5 rounded-full bg-[var(--nx-hero-green-mid)]"></span>
                     CABA
                   </span>
-                  <span class="rounded-full bg-[var(--nx-grey-100)] px-2.5 py-1 text-[11px] font-semibold text-[var(--nx-black)]">
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="h-1.5 w-1.5 rounded-full bg-[var(--nx-hero-green-mid)]"></span>
                     San Martín
                   </span>
-                  <span class="rounded-full bg-[var(--nx-grey-100)] px-2.5 py-1 text-[11px] font-semibold text-[var(--nx-black)]">
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="h-1.5 w-1.5 rounded-full bg-[var(--nx-hero-green-mid)]"></span>
                     Vicente López
                   </span>
                 </div>
@@ -55,7 +58,7 @@ export function renderImpactsSection(): string {
             <div class="impact_card impact_card--dark flex flex-col justify-between gap-14 min-h-[22rem] reveal">
               <div class="flex flex-col gap-4">
                 <p class="m-0 text-lg sm:text-xl font-medium tracking-[-0.02em] text-white leading-snug">
-                  Dejá de perder descuentos por no acordarte qué banco o billetera toca hoy.
+                  No pierdas más descuentos por no acordarte qué banco o billetera toca hoy.
                 </p>
                 <span class="inline-flex w-fit rounded-full bg-white/10 px-3 py-1 text-xs uppercase tracking-[0.12em] text-[var(--nx-accent-mint)]">
                   100% gratis · Privacidad primero

@@ -15,7 +15,7 @@ export function renderHeroSection(): string {
                 </div>
 
                 <h1 class="max-w-[42rem] text-white">
-                  Todos los descuentos de tu barrio, en un solo mapa.
+                  Todos los descuentos de tu barrio, en un solo mapa
                 </h1>
 
                 <p class="max-w-[35rem] text-base sm:text-lg text-white/90 tracking-[-0.02em] leading-relaxed m-0">
@@ -55,7 +55,7 @@ export function renderHeroSection(): string {
               </div>
 
               <div class="hero_visual-wrap flex-col gap-4">
-                <div class="hero-phone" aria-label="Vista previa móvil de santoahorro.ar">
+                <div class="hero-phone mockup-static" aria-hidden="true">
                   <div class="hero-phone_screen">
                     <!-- Dynamic Island & Status Bar -->
                     <div class="flex items-center justify-between px-5 pt-3 pb-2 bg-white border-b border-[#efeff2]">
@@ -66,14 +66,23 @@ export function renderHeroSection(): string {
 
                     <!-- App Filter Strip -->
                     <div class="bg-white px-3.5 py-2.5 border-b border-[#efeff2]">
-                      <div class="flex items-center justify-between gap-2 mb-2">
+                      <div class="flex items-center justify-between gap-2 mb-1.5">
                         <span class="text-xs font-semibold text-[#131313] tracking-[-0.02em]">Activos hoy · Mi barrio</span>
-                        <span class="rounded-full bg-[#f7f7f7] px-2 py-0.5 text-[10px] font-medium text-[#505050]">Hoy</span>
+                        <span class="text-[10px] font-medium text-[#707070]">Jueves</span>
                       </div>
-                      <div class="flex items-center gap-1.5 overflow-hidden">
-                        <span class="rounded-full bg-[#00b87c]/15 text-[#066e4b] px-2.5 py-1 text-[10px] font-semibold whitespace-nowrap">MODO</span>
-                        <span class="rounded-full bg-[#16a34a]/15 text-[#14532d] px-2.5 py-1 text-[10px] font-semibold whitespace-nowrap">Cuenta DNI</span>
-                        <span class="rounded-full bg-[#f59e0b]/15 text-[#92400e] px-2.5 py-1 text-[10px] font-semibold whitespace-nowrap">Efectivo</span>
+                      <div class="flex items-center gap-2.5 overflow-hidden text-[10px] font-medium text-[#505050]">
+                        <span class="inline-flex items-center gap-1 whitespace-nowrap">
+                          <span class="h-1.5 w-1.5 rounded-full bg-[#00b87c]"></span>
+                          MODO
+                        </span>
+                        <span class="inline-flex items-center gap-1 whitespace-nowrap">
+                          <span class="h-1.5 w-1.5 rounded-full bg-[#16a34a]"></span>
+                          Cuenta DNI
+                        </span>
+                        <span class="inline-flex items-center gap-1 whitespace-nowrap">
+                          <span class="h-1.5 w-1.5 rounded-full bg-[#d97706]"></span>
+                          Efectivo
+                        </span>
                       </div>
                     </div>
 
@@ -131,17 +140,17 @@ export function renderHeroSection(): string {
                           25% OFF
                         </span>
                       </div>
-                      <div class="mt-2.5 flex items-center justify-between rounded-xl bg-[#f7f7f7] px-2.5 py-1.5 text-[10px] text-[#505050]">
+                      <div class="mt-2.5 flex items-center justify-between gap-2 rounded-lg bg-[#f7f7f7] px-2.5 py-1.5 text-[10px] text-[#505050]">
                         <span>¿Está disponible hoy?</span>
-                        <span class="font-semibold text-[#131313]">👍 18 · 👎 1</span>
+                        <span class="font-semibold text-[#066e4b]">95% confirmado · 18 vecinos</span>
                       </div>
                     </div>
                   </div>
                 </div>
 
                 <!-- Two Floating White Cards (Absolute overlapping on lg+, neat 2-col row on mobile/tablet) -->
-                <div class="grid grid-cols-2 gap-3 w-full max-w-[23rem] lg:contents">
-                  <div class="hero-float-card hero-float-card--right p-3.5">
+                <div class="grid grid-cols-2 gap-3 w-full max-w-[23rem] lg:contents" aria-hidden="true">
+                  <div class="hero-float-card hero-float-card--right mockup-static p-3.5">
                     <div class="flex items-center justify-between gap-2">
                       <span class="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#505050]">Comunidad</span>
                       <span class="shrink-0 whitespace-nowrap rounded-full bg-[#a0f4d8] px-2 py-0.5 text-[10px] font-semibold text-[#131313]">96% OK</span>
@@ -152,7 +161,7 @@ export function renderHeroSection(): string {
                     <p class="mt-1 mb-0 text-[11px] text-[#505050]">Validado hace 2 h</p>
                   </div>
 
-                  <div class="hero-float-card hero-float-card--left p-3.5">
+                  <div class="hero-float-card hero-float-card--left mockup-static p-3.5">
                     <div class="flex items-center gap-2">
                       <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#a0f4d8] text-[#131313] shrink-0">
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
