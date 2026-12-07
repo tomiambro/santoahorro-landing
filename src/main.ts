@@ -125,15 +125,6 @@ if (root) {
 
   // 5. Progressive reveal observer
   const revealEls = Array.from(root.querySelectorAll<HTMLElement>(".reveal"));
-  const markVisibleInView = () => {
-    const thresholdY = window.innerHeight * 0.98;
-    for (const el of revealEls) {
-      if (el.classList.contains("is-visible")) continue;
-      if (el.getBoundingClientRect().top <= thresholdY) {
-        el.classList.add("is-visible");
-      }
-    }
-  };
 
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
@@ -145,14 +136,27 @@ if (root) {
           }
         }
       },
-      { threshold: 0.08 },
+      { threshold: 0.01 },
     );
+
+    const markVisibleInView = () => {
+      const thresholdY = window.innerHeight * 0.98;
+      for (const el of revealEls) {
+        if (el.classList.contains("is-visible")) continue;
+        if (el.getBoundingClientRect().top <= thresholdY) {
+          el.classList.add("is-visible");
+          observer.unobserve(el);
+        }
+      }
+    };
 
     for (const el of revealEls) {
       observer.observe(el);
     }
 
     markVisibleInView();
+    window.addEventListener("scroll", markVisibleInView, { passive: true });
+    window.addEventListener("resize", markVisibleInView, { passive: true });
     window.addEventListener("hashchange", markVisibleInView);
   } else {
     for (const el of revealEls) {
