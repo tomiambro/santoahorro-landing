@@ -13,11 +13,11 @@
   --nx-black: #131313;
   --nx-accent-mint: #a0f4d8;
 
-  /* Nexbit Hero Sky-Blue Atmospheric Palette */
-  --nx-hero-blue-deep: #0a6ec2;
-  --nx-hero-blue-mid: #168ee5;
-  --nx-hero-blue-sky: #4db3f0;
-  --nx-hero-blue-glow: #8ad3fa;
+  /* Nexbit Hero Bright Jade / Mint-Teal Palette */
+  --nx-hero-green-bright: #14b885;
+  --nx-hero-green-mid: #0a9268;
+  --nx-hero-green-deep: #067353;
+  --nx-hero-green-glow: #a0f4d8;
 
   /* Neutral Grey Scale */
   --nx-grey-100: #f7f7f7;
@@ -122,8 +122,8 @@
     0 16px 16px rgba(0, 0, 0, 0.03),
     0 35.8px 21.3px rgba(0, 0, 0, 0.02);
   --nx-shadow-float:
-    0 24px 48px -12px rgba(10, 42, 74, 0.28),
-    0 8px 20px -4px rgba(10, 42, 74, 0.14);
+    0 24px 48px -12px rgba(4, 47, 34, 0.28),
+    0 8px 20px -4px rgba(4, 47, 34, 0.14);
   --nx-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --nx-duration: 240ms;
 }
