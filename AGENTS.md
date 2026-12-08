@@ -9,7 +9,7 @@ Operating instructions for AI coding agents working on **`santoahorro.ar`** acro
 ## 1. Workflow, Git & Pull Request Rules
 
 - **One ticket at a time:** Work sequentially through Linear issues. Stop as soon as the current ticket is ready for review—do **not** start the next ticket until the user approves.
-- **Branch & PR workflow:** Always create a feature branch off `main` and open a **Pull Request** targeting `main`. Never push directly to `main` and never merge a PR without explicit user approval.
+- **Branch & PR workflow:** Always create a feature branch off `main`. Immediately after pushing the **first commit**, open a **Draft Pull Request** (`gh pr create --draft`) targeting `main` with the required `<TICKET-ID>: <Description>` title convention. Keep pushing verified commits to the draft PR while iterating, and mark it **Ready for Review** (`gh pr ready`) once all implementation, checks, and QA are complete. Never push directly to `main` and never merge a PR without explicit user approval.
 - **PR Title Naming Convention (Required):** Prefix every PR title with the Linear ticket ID followed by a colon and a clear description:
   - Format: `<TICKET-ID>: <Description>`
   - Examples:
@@ -20,7 +20,7 @@ Operating instructions for AI coding agents working on **`santoahorro.ar`** acro
 - **Keep Linear synchronized:**
   - When planning new work, attach each ticket's technical plan as a **Linear Document** linked to the issue (`issueId`).
   - Move the active ticket to **`In Progress`** when starting implementation.
-  - Do **not** manually transition tickets to **`In Review`**—Linear's GitHub workflow handles this automatically when the PR is opened with the `<TICKET-ID>: <Description>` title convention.
+  - Do **not** manually transition tickets to **`In Review`**—Linear's GitHub workflow handles this automatically when the PR is marked ready for review with the `<TICKET-ID>: <Description>` title convention.
 - **Zero leaked secrets:** Never commit, print into repo files, or hardcode `LINEAR_API_KEY`, `CLOUDFLARE_API_TOKEN`, or any other credential.
 
 ---
