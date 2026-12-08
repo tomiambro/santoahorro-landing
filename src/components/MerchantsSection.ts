@@ -11,7 +11,7 @@ export function renderMerchantsSection(): string {
                   ¿Tenés un comercio en el barrio?
                 </h2>
                 <p class="m-0 max-w-[36rem] text-sm sm:text-base text-[var(--nx-grey-200)] leading-relaxed">
-                  Almacenes, verdulerías, carnicerías, autoservicios chinos y dietéticas de CABA,
+                  Almacenes, verdulerías, carnicerías, autoservicios y dietéticas de CABA,
                   San Martín y Vicente López pueden publicar sus promos en efectivo, transferencia o
                   billeteras digitales y obtener el sello <strong class="text-white font-medium">Verificado / Comercio</strong> sin abonos ni comisiones.
                 </p>
