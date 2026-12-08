@@ -25,11 +25,7 @@ export function buildStructuredDataGraph() {
           },
           {
             "@type": "AdministrativeArea",
-            name: "San Martín, Provincia de Buenos Aires",
-          },
-          {
-            "@type": "AdministrativeArea",
-            name: "Vicente López, Provincia de Buenos Aires",
+            name: "Gran Buenos Aires (Zona Norte, Oeste y Sur)",
           },
         ],
       },
@@ -52,11 +48,10 @@ export function buildStructuredDataGraph() {
         operatingSystem: "Web",
         inLanguage: "es-AR",
         description:
-          "Mapa de descuentos y promociones bancarias vigentes hoy en supermercados, verdulerías, carnicerías y almacenes de CABA, San Martín y Vicente López, filtrado por MODO, Cuenta DNI, Mercado Pago, bancos y efectivo sin vincular tarjetas.",
+          "App de descuentos vigentes hoy en supermercados, verdulerías, carnicerías, panaderías, farmacias y almacenes de AMBA (CABA y Gran Buenos Aires), ordenada por porcentaje según MODO, Cuenta DNI, Mercado Pago, bancos y efectivo, con recomendaciones por rubro, mapa interactivo y lista de compras inteligente.",
         areaServed: [
           "Ciudad Autónoma de Buenos Aires",
-          "San Martín",
-          "Vicente López",
+          "Gran Buenos Aires (Zona Norte, Oeste y Sur)",
         ],
         offers: {
           "@type": "Offer",
@@ -71,7 +66,7 @@ export function buildStructuredDataGraph() {
         "@type": "WebPage",
         "@id": `${SITE_URL}#webpage`,
         url: SITE_URL,
-        name: "santoahorro.ar — Todos los descuentos de tu barrio en un mapa",
+        name: "santoahorro.ar — Todos los descuentos de tu barrio, listos para hoy",
         inLanguage: "es-AR",
         isPartOf: {
           "@id": `${SITE_URL}#website`,

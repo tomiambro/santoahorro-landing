@@ -1,7 +1,7 @@
 {
   "name": "santoahorro.ar",
   "short_name": "santoahorro",
-  "description": "Todos los descuentos de tu barrio en un solo mapa.",
+  "description": "Todos los descuentos de tu barrio ordenados para hoy en AMBA.",
   "lang": "es-AR",
   "start_url": "/",
   "display": "standalone",
