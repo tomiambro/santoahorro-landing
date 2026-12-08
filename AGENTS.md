@@ -37,7 +37,7 @@ The landing page and the web app intentionally use **two distinct visual systems
 ## 3. Language & Copy Conventions
 
 - **Code, technical specs, PR descriptions, commit messages, and Linear plans:** Write in **English**.
-- **User-facing UI copy & domain terms:** Write in authentic **Argentine Spanish (`español rioplatense`)**, preserving local terms (`Comprador`, `Vendedor`, `Grupo Familiar`, `tope de reintegro`, `verdulería`, `carnicería`, `chino`, `almacén`, `"¿Está disponible este descuento?"`, `"Cómo llegar"`).
+- **User-facing UI copy & domain terms:** Write in authentic **Argentine Spanish (`español rioplatense`)**, preserving local terms (`Comprador`, `Vendedor`, `Grupo Familiar`, `Oficial`, `Vecinos`, `Comercio`, `tope de reintegro`, `verdulería`, `carnicería`, `panadería`, `farmacia`, `chino`, `almacén`, `"¿Está disponible este descuento?"`, `"Cómo llegar"`).
 - **Zero placeholder leakage:** Never ship Lorem Ipsum or leftover template branding (`Nexbit`, `Temlis`, Webflow CDN URLs).
 
 ---
@@ -46,7 +46,7 @@ The landing page and the web app intentionally use **two distinct visual systems
 
 *(For all `santoahorro-app` product & architecture specs, refer to the North Star Document in Linear.)*
 
-- **Exact Launch Geography (Phase 0 & Phase 1):** All **48 CABA `barrios` + San Martín + Vicente López**.
+- **Launch Geography (Phase 0 & Phase 1):** **AMBA (CABA y Gran Buenos Aires: Zona Norte, Oeste y Sur)** — `Oficial` scrapers and `Vecinos` submissions cover all of AMBA, with initial manual neighborhood seeding focused on CABA + Zona Norte / San Martín.
 - **Landing Stack & Waitlist Exception:** `santoahorro-landing` uses Vite + TypeScript + Tailwind CSS on **Cloudflare Pages** (free plan; `wrangler.toml` must use Pages-compatible keys only—no Worker `main`/`routes`). Lightweight **Cloudflare Pages Functions + D1/KV** + Turnstile are permitted *exclusively* for the Phase 0 waitlist (`PER-156`) so Phase 0 stays decoupled from the Phase 1 Django backend.
 - **Cloudflare Pages & CI Deploys:** `santoahorro.ar` is live on Cloudflare Pages; pushes to `main` deploy to production and same-repo PRs deploy preview URLs. Keep deploy steps gracefully gated when Cloudflare secrets are unavailable (e.g., fork PRs).
 
