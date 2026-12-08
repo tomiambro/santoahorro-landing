@@ -17,7 +17,7 @@ export function renderFooter(): string {
                 <span>santoahorro.ar</span>
               </div>
               <p class="m-0 text-sm text-[var(--nx-grey-200)] leading-relaxed">
-                Encontrá todos los descuentos de tu barrio ordenados para hoy. Hecho para hacer las
+                Encontrá todos los descuentos de tu barrio en un solo mapa. Hecho para hacer las
                 compras del día a día más simples en Argentina.
               </p>
             </div>
@@ -30,7 +30,7 @@ export function renderFooter(): string {
               >
                 hola@santoahorro.ar
               </a>
-              <span class="text-[var(--nx-grey-200)]">AMBA · CABA y Gran Buenos Aires</span>
+              <span class="text-[var(--nx-grey-200)]">CABA · San Martín · Vicente López</span>
               <span class="text-xs text-[var(--nx-grey-300)] leading-relaxed">
                 Privacidad protegida bajo Ley 25.326 (Protección de Datos Personales).
               </span>

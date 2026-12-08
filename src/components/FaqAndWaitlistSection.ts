@@ -9,79 +9,38 @@ export const faqs: FaqItem[] = [
     id: "faq-gratis",
     question: "¿Es gratis usar santoahorro?",
     answer:
-      "Sí, 100% gratis para compradores, y también lo será para comercios de cercanía cuando habilitemos los perfiles Comercio para publicar y mantener sus descuentos actualizados.",
+      "Sí, 100% gratis para compradores y también para comercios de cercanía que quieran verificar su local y mantener sus descuentos actualizados.",
   },
   {
     id: "faq-bancos",
     question: "¿Tengo que conectar mi banco o cargar mi tarjeta?",
     answer:
-      "Nunca. Tus medios de pago (MODO, Cuenta DNI, Mercado Pago, efectivo, bancos) se guardan en tu dispositivo solo como etiquetas de preferencia para ordenar tus descuentos de hoy. Jamás pedimos claves, CBU ni números de tarjeta.",
+      "Nunca. Tus medios de pago (MODO, Cuenta DNI, Mercado Pago, efectivo, bancos) se guardan solo como etiquetas de preferencia para filtrar el mapa. Jamás pedimos claves, CBU ni números de tarjeta.",
   },
   {
     id: "faq-zonas",
     question: "¿En qué zonas funciona al inicio?",
     answer:
-      "Lanzamos cubriendo todo AMBA (CABA y Gran Buenos Aires: Zona Norte, Oeste y Sur) con promociones Oficiales de supermercados, farmacias, bancos y billeteras, sumando reportes de Vecinos en comercios de cercanía (verdulerías, carnicerías, panaderías, autoservicios, almacenes y dietéticas).",
+      "Lanzamos primero en los 48 barrios de CABA, más San Martín y Vicente López, cubriendo supermercados, almacenes, verdulerías, carnicerías, dietéticas y farmacias. Luego iremos sumando el resto de AMBA y el país.",
   },
   {
     id: "faq-vigencia",
     question: "¿Cómo sé si un descuento sigue vigente?",
     answer:
-      "Diferenciamos claramente las promos Oficiales (bancos, billeteras y cadenas) de los aportes de Vecinos —y próximamente de cada Comercio—, junto con la validación en tiempo real (“¿Está disponible este descuento?”). Si una promo acumula reportes negativos, se oculta automáticamente.",
+      "Combinamos promociones oficiales de bancos, billeteras y cadenas con la validación en tiempo real de los vecinos (“¿Está disponible este descuento?”). Si una promo acumula reportes negativos, se oculta automáticamente.",
   },
 ];
 
-interface ZoneGroup {
-  label: string;
-  options: string[];
-}
-
-const previewZoneGroups: ZoneGroup[] = [
-  {
-    label: "CABA",
-    options: [
-      "Palermo (CABA)",
-      "Caballito (CABA)",
-      "Belgrano (CABA)",
-      "Villa Urquiza (CABA)",
-      "Almagro (CABA)",
-      "Recoleta (CABA)",
-      "Otro barrio de CABA",
-    ],
-  },
-  {
-    label: "GBA Zona Norte",
-    options: [
-      "Vicente López",
-      "San Isidro / Martínez",
-      "San Martín",
-      "Tigre",
-      "Otro partido de Zona Norte",
-    ],
-  },
-  {
-    label: "GBA Zona Oeste",
-    options: [
-      "Tres de Febrero",
-      "Morón",
-      "Ramos Mejía / La Matanza",
-      "Otro partido de Zona Oeste",
-    ],
-  },
-  {
-    label: "GBA Zona Sur",
-    options: [
-      "Avellaneda",
-      "Lanús",
-      "Quilmes",
-      "Lomas de Zamora",
-      "Otro partido de Zona Sur",
-    ],
-  },
-  {
-    label: "Otras zonas",
-    options: ["Otra zona de Argentina"],
-  },
+const previewZones = [
+  "Palermo (CABA)",
+  "Caballito (CABA)",
+  "Belgrano (CABA)",
+  "Villa Urquiza (CABA)",
+  "Almagro (CABA)",
+  "Recoleta (CABA)",
+  "San Martín",
+  "Vicente López",
+  "Otro barrio de CABA",
 ];
 
 export function renderFaqSection(): string {
@@ -94,7 +53,7 @@ export function renderFaqSection(): string {
               <span class="tag-item tag-item--light">Preguntas frecuentes</span>
               <h2>Respuestas claras antes de salir</h2>
               <p class="m-0 text-[var(--nx-text-secondary)] max-w-[26rem]">
-                Todo lo que necesitás saber sobre privacidad, cobertura en AMBA y cómo cuidamos la
+                Todo lo que necesitás saber sobre privacidad, cobertura inicial y cómo cuidamos la
                 vigencia de cada promo.
               </p>
             </div>
@@ -144,7 +103,11 @@ export function renderWaitlistSection(): string {
     <section id="lista-espera" class="padding-section-medium">
       <div class="padding-global">
         <div class="container-medium">
-          <div id="waitlist-panel" class="waitlist_card reveal">
+          <div
+            id="waitlist-panel"
+            data-active-role="comprador"
+            class="waitlist_card reveal"
+          >
             <div class="grid grid-cols-1 gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
               <div class="flex flex-col items-start gap-4">
                 <span class="tag-item tag-item--mint">Acceso anticipado</span>
@@ -152,16 +115,31 @@ export function renderWaitlistSection(): string {
                   Sumate a la lista de espera
                 </h2>
                 <p class="m-0 text-sm sm:text-base text-[var(--nx-text-secondary)] leading-relaxed">
-                  Vamos a avisar cuando abramos la beta en AMBA (CABA y Gran Buenos Aires). Si
-                  preferís no dejar tu email, podés sumar igual tu interés de forma anónima.
+                  Vamos a avisar por orden de barrio cuando abramos la beta en CABA, San Martín y Vicente
+                  López, tanto para compradores como para comercios locales.
                 </p>
 
-                <div class="inline-flex items-center gap-2 rounded-full bg-[var(--nx-grey-100)] px-3.5 py-2 text-xs font-medium text-[var(--nx-black)] border border-[var(--nx-border-primary)]">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0a9268" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
-                    <path d="m9 12 2 2 4-4" />
-                  </svg>
-                  <span>Email opcional · Podés participar sin dar datos personales</span>
+                <div class="inline-flex rounded-full bg-[var(--nx-grey-100)] p-1 border border-[var(--nx-border-primary)]" role="tablist" aria-label="Tipo de registro">
+                  <button
+                    type="button"
+                    role="tab"
+                    id="waitlist-tab-comprador"
+                    data-role-tab="comprador"
+                    aria-selected="true"
+                    class="min-h-[40px] rounded-full px-4 py-2 text-xs font-medium uppercase tracking-[0.08em] cursor-pointer transition-colors bg-[var(--nx-black)] text-white border-none"
+                  >
+                    Soy comprador
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    id="waitlist-tab-vendedor"
+                    data-role-tab="vendedor"
+                    aria-selected="false"
+                    class="min-h-[40px] rounded-full px-4 py-2 text-xs font-medium uppercase tracking-[0.08em] cursor-pointer transition-colors bg-transparent text-[var(--nx-text-secondary)] border-none"
+                  >
+                    Soy comercio
+                  </button>
                 </div>
               </div>
 
@@ -170,44 +148,47 @@ export function renderWaitlistSection(): string {
                 class="rounded-2xl bg-[var(--nx-grey-100)] p-5 sm:p-6 flex flex-col gap-4 border border-[var(--nx-border-primary)]"
               >
                 <div class="flex flex-col gap-1.5">
+                  <label for="waitlist-email" class="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--nx-black)]">
+                    Tu email
+                  </label>
+                  <input
+                    id="waitlist-email"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="nombre@correo.com"
+                    class="min-h-[44px] w-full rounded-xl bg-white px-3.5 py-2.5 text-sm text-[var(--nx-black)] border border-[var(--nx-border-primary)] outline-none focus:border-[var(--nx-black)]"
+                  />
+                </div>
+
+                <div class="flex flex-col gap-1.5">
                   <label for="waitlist-zone" class="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--nx-black)]">
-                    Zona o barrio (AMBA)
+                    Barrio o partido
                   </label>
                   <select
                     id="waitlist-zone"
                     name="zone"
                     class="min-h-[44px] w-full rounded-xl bg-white px-3.5 py-2.5 text-sm text-[var(--nx-black)] border border-[var(--nx-border-primary)] outline-none focus:border-[var(--nx-black)]"
                   >
-                    ${previewZoneGroups
-      .map(
-        (group) => `
-                      <optgroup label="${group.label}">
-                        ${group.options.map((zone) => `<option value="${zone}">${zone}</option>`).join("")}
-                      </optgroup>
-                    `,
-      )
-      .join("")}
+                    ${previewZones.map((zone) => `<option value="${zone}">${zone}</option>`).join("")}
                   </select>
                 </div>
 
-                <div class="flex flex-col gap-1.5">
-                  <label for="waitlist-email" class="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--nx-black)]">
-                    Tu email (opcional)
+                <div id="waitlist-shop-field" hidden class="flex flex-col gap-1.5">
+                  <label for="waitlist-shop-name" class="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--nx-black)]">
+                    Nombre del comercio
                   </label>
                   <input
-                    id="waitlist-email"
-                    name="email"
-                    type="email"
-                    placeholder="nombre@correo.com (opcional)"
+                    id="waitlist-shop-name"
+                    name="shop_name"
+                    type="text"
+                    placeholder="Ej: Verdulería La Esquina"
                     class="min-h-[44px] w-full rounded-xl bg-white px-3.5 py-2.5 text-sm text-[var(--nx-black)] border border-[var(--nx-border-primary)] outline-none focus:border-[var(--nx-black)]"
                   />
-                  <p class="m-0 text-xs text-[var(--nx-text-secondary)] leading-relaxed">
-                    Dejanos tu mail si querés que te avisemos al lanzar, o dejalo vacío para sumar tu interés sin dar datos personales.
-                  </p>
                 </div>
 
                 <button type="submit" class="button-icon button-icon--dark w-full mt-1">
-                  <span id="waitlist-submit-label">Sumar mi interés sin email</span>
+                  <span>Reservar mi lugar</span>
                   <span class="button-icon_circle" aria-hidden="true">
                     <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
                       <path

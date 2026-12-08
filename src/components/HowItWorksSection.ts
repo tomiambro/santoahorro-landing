@@ -12,7 +12,7 @@ const steps: StepSpec[] = [
     badge: "Paso 1",
     title: "Elegí tus medios de pago",
     description:
-      "Marcá qué billeteras o bancos usás (MODO, Cuenta DNI, Mercado Pago, débito, crédito o efectivo). Se guardan en tu celu sin crear cuenta.",
+      "Marcá qué billeteras o bancos usás (MODO, Cuenta DNI, Mercado Pago, débito o crédito) o si usás efectivo.",
     visualHtml: `
       <span class="flex flex-col justify-center gap-2.5 rounded-xl bg-white p-4 border border-[var(--nx-border-primary)] shadow-sm h-full">
         <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--nx-text-secondary)]">Tus medios de pago</span>
@@ -28,22 +28,22 @@ const steps: StepSpec[] = [
   {
     step: 2,
     badge: "Paso 2",
-    title: "Mirá tu lista de “Hoy” y el Mapa",
+    title: "Mirá los mejores % cerca tuyo hoy",
     description:
-      "Te mostramos los descuentos del día ordenados de mayor a menor %, el mejor lugar por rubro y dónde comprar todo junto, con el mapa interactivo a un toque.",
+      "El mapa se filtra automáticamente al día de hoy y colorea cada local según tu mejor descuento disponible.",
     visualHtml: `
       <span class="flex flex-col justify-center gap-2 rounded-xl bg-white p-4 border border-[var(--nx-border-primary)] shadow-sm h-full">
         <span class="flex items-center justify-between rounded-lg bg-[var(--nx-grey-100)] px-3 py-2 text-xs">
-          <span class="font-medium text-[var(--nx-black)]">Martínez · Carnicería · 220 m</span>
-          <span class="rounded-full bg-[#16a34a] px-2 py-0.5 text-[11px] font-semibold text-white tabular-nums">35%</span>
+          <span class="font-medium text-[var(--nx-black)]">Vicente López · Almacén</span>
+          <span class="rounded-full bg-[#16a34a] px-2 py-0.5 text-[11px] font-semibold text-white">35%</span>
         </span>
         <span class="flex items-center justify-between rounded-lg bg-[var(--nx-grey-100)] px-3 py-2 text-xs">
-          <span class="font-medium text-[var(--nx-black)]">Palermo · Súper · 350 m</span>
-          <span class="rounded-full bg-[#00b87c] px-2 py-0.5 text-[11px] font-semibold text-white tabular-nums">25% +2</span>
+          <span class="font-medium text-[var(--nx-black)]">Palermo · Súper</span>
+          <span class="rounded-full bg-[#00b87c] px-2 py-0.5 text-[11px] font-semibold text-white">25% +2</span>
         </span>
         <span class="flex items-center justify-between rounded-lg bg-[var(--nx-grey-100)] px-3 py-2 text-xs">
-          <span class="font-medium text-[var(--nx-black)]">San Martín · Farmacia · 480 m</span>
-          <span class="rounded-full bg-[#009ee3] px-2 py-0.5 text-[11px] font-semibold text-white tabular-nums">20%</span>
+          <span class="font-medium text-[var(--nx-black)]">San Martín · Verdulería</span>
+          <span class="rounded-full bg-[#f59e0b] px-2 py-0.5 text-[11px] font-semibold text-[var(--nx-black)]">15%</span>
         </span>
       </span>
     `,
@@ -66,7 +66,7 @@ const steps: StepSpec[] = [
             <span class="text-[var(--nx-text-secondary)]">18 vecinos hoy</span>
           </span>
         </span>
-        <span class="text-[11px] text-[var(--nx-text-secondary)]">Aportes de Vecinos · Validación en vivo</span>
+        <span class="text-[11px] text-[var(--nx-text-secondary)]">Validado con aportes del barrio</span>
       </span>
     `,
   },

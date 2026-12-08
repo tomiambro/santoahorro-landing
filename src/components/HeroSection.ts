@@ -11,17 +11,17 @@ export function renderHeroSection(): string {
             <div class="grid grid-cols-1 gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
               <div class="flex flex-col items-start gap-6">
                 <div class="tag-item">
-                  <span>Próximamente · AMBA (CABA y Gran Buenos Aires)</span>
+                  <span>Próximamente · CABA, San Martín y Vicente López</span>
                 </div>
 
                 <h1 class="max-w-[42rem] text-white">
-                  Todos los descuentos de tu barrio, listos para hoy
+                  Todos los descuentos de tu barrio, en un solo mapa
                 </h1>
 
-                <p class="max-w-[33rem] text-base sm:text-lg text-white/90 tracking-[-0.02em] leading-relaxed m-0">
-                  Abrís la app y ves primero los mejores porcentajes vigentes hoy en supermercados,
-                  verdulerías, carnicerías, panaderías y farmacias según tus billeteras y bancos
-                  (MODO, Cuenta DNI, Mercado Pago, efectivo y más).
+                <p class="max-w-[35rem] text-base sm:text-lg text-white/90 tracking-[-0.02em] leading-relaxed m-0">
+                  Conocé al instante las mejores promos vigentes en supermercados, verdulerías,
+                  carnicerías y almacenes según tus billeteras y bancos (MODO, Cuenta DNI,
+                  Mercado Pago, efectivo y más).
                 </p>
 
                 <div class="flex flex-wrap items-center gap-4 pt-1">
@@ -67,7 +67,7 @@ export function renderHeroSection(): string {
                     <!-- App Filter Strip -->
                     <div class="bg-white px-3.5 py-2.5 border-b border-[#efeff2]">
                       <div class="flex items-center justify-between gap-2 mb-1.5">
-                        <span class="text-xs font-semibold text-[#131313] tracking-[-0.02em]">Hoy · AMBA</span>
+                        <span class="text-xs font-semibold text-[#131313] tracking-[-0.02em]">Hoy · Mi barrio</span>
                         <span class="text-[10px] font-medium text-[#707070]">Jueves</span>
                       </div>
                       <div class="flex items-center gap-2.5 overflow-hidden text-[10px] font-medium text-[#505050]">
@@ -162,13 +162,13 @@ export function renderHeroSection(): string {
                 <div class="grid grid-cols-2 gap-3 w-full max-w-[23rem] lg:contents" aria-hidden="true">
                   <div class="hero-float-card hero-float-card--right mockup-static p-3.5">
                     <div class="flex items-center justify-between gap-2">
-                      <span class="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#505050]">Comprá carnes en</span>
-                      <span class="shrink-0 whitespace-nowrap rounded-full bg-[#a0f4d8] px-2 py-0.5 text-[10px] font-semibold text-[#131313] tabular-nums">35% OFF</span>
+                      <span class="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#505050]">Vecinos</span>
+                      <span class="shrink-0 whitespace-nowrap rounded-full bg-[#a0f4d8] px-2 py-0.5 text-[10px] font-semibold text-[#131313]">96% OK</span>
                     </div>
                     <p class="mt-1.5 mb-0 text-xs font-semibold text-[#131313] leading-snug">
-                      Carnicería Don Julio
+                      ¿Está disponible este descuento?
                     </p>
-                    <p class="mt-1 mb-0 text-[11px] text-[#505050] tabular-nums">Cuenta DNI · 220 m · Vecinos</p>
+                    <p class="mt-1 mb-0 text-[11px] text-[#505050]">Validado hace 2 h</p>
                   </div>
 
                   <div class="hero-float-card hero-float-card--left mockup-static p-3.5">
@@ -178,10 +178,10 @@ export function renderHeroSection(): string {
                           <path d="M20 6 9 17l-5-5" />
                         </svg>
                       </span>
-                      <span class="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#505050]">En un solo lugar</span>
+                      <span class="text-xs font-semibold text-[#131313]">MODO · Galicia</span>
                     </div>
-                    <p class="mt-1.5 mb-0 text-sm font-semibold text-[#131313]">Carrefour Express · 25%</p>
-                    <p class="mt-0.5 mb-0 text-[11px] text-[#505050] tabular-nums">MODO Galicia · Tope $10.000</p>
+                    <p class="mt-1.5 mb-0 text-sm font-semibold text-[#131313]">25% de reintegro</p>
+                    <p class="mt-0.5 mb-0 text-[11px] text-[#505050]">Tope $10.000 / sem</p>
                   </div>
                 </div>
               </div>

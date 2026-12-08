@@ -26,15 +26,15 @@ export function renderImpactsSection(): string {
                   </span>
                   <span class="inline-flex items-center gap-1.5">
                     <span class="h-1.5 w-1.5 rounded-full bg-[var(--nx-hero-green-mid)]"></span>
-                    Zona Norte
+                    San Martín
                   </span>
                   <span class="inline-flex items-center gap-1.5">
                     <span class="h-1.5 w-1.5 rounded-full bg-[var(--nx-hero-green-mid)]"></span>
-                    Oeste y Sur
+                    Vicente López
                   </span>
                 </div>
                 <span class="text-xs uppercase tracking-[0.12em] font-medium text-[var(--nx-text-secondary)]">
-                  AMBA completo
+                  Zona de lanzamiento
                 </span>
               </div>
 
@@ -48,7 +48,7 @@ export function renderImpactsSection(): string {
                     Hasta 35<span class="text-[var(--nx-grey-300)]">%</span>
                   </div>
                   <p class="m-0 text-sm text-[var(--nx-text-secondary)]">
-                    de ahorro en supermercados, carnicerías, verdulerías, panaderías y farmacias
+                    de ahorro en supermercados, carnicerías y verdulerías del barrio
                   </p>
                 </div>
               </div>
@@ -76,16 +76,16 @@ export function renderImpactsSection(): string {
             <div class="flex flex-col gap-6">
               <div class="impact_card flex flex-1 flex-col justify-between gap-12 reveal">
                 <p class="m-0 text-base sm:text-lg font-medium tracking-[-0.02em] text-[var(--nx-text-primary)] leading-snug">
-                  Cobertura desde el día uno combinando promos Oficiales de cadenas, bancos y
-                  billeteras con aportes reales de Vecinos.
+                  Cobertura desde el día uno combinando promos oficiales de cadenas y bancos con
+                  reportes reales del barrio.
                 </p>
 
                 <div class="flex flex-col gap-1">
                   <div class="text-5xl sm:text-6xl font-medium tracking-[-0.04em] text-[var(--nx-black)]">
-                    AMBA
+                    48<span class="text-[var(--nx-grey-300)]"> + 2</span>
                   </div>
                   <p class="m-0 text-sm text-[var(--nx-text-secondary)]">
-                    CABA y Gran Buenos Aires (Zona Norte, Oeste y Sur) desde el lanzamiento
+                    barrios de CABA más San Martín y Vicente López en la primera etapa
                   </p>
                 </div>
               </div>

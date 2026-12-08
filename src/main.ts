@@ -78,35 +78,50 @@ if (root) {
     });
   }
 
-  // 4. Unified privacy-first waitlist preview (optional email vs anonymous zone interest)
-  const waitlistForm = root.querySelector<HTMLFormElement>("#waitlist-preview-form");
-  const waitlistEmail = root.querySelector<HTMLInputElement>("#waitlist-email");
-  const waitlistZone = root.querySelector("#waitlist-zone");
-  const waitlistSubmitLabel = root.querySelector<HTMLElement>("#waitlist-submit-label");
-  const waitlistStatus = root.querySelector<HTMLElement>("#waitlist-preview-status");
+  // 4. Waitlist role switching + "Soy comercio" pre-selection
+  const waitlistPanel = root.querySelector<HTMLElement>("#waitlist-panel");
+  const roleTabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-role-tab]"));
+  const shopField = root.querySelector<HTMLElement>("#waitlist-shop-field");
 
-  const syncSubmitLabel = () => {
-    if (!waitlistSubmitLabel || !waitlistEmail) return;
-    const hasEmail = waitlistEmail.value.trim().length > 0;
-    waitlistSubmitLabel.textContent = hasEmail
-      ? "Avisame al lanzar"
-      : "Sumar mi interés sin email";
+  const selectWaitlistRole = (role: "comprador" | "vendedor") => {
+    if (!waitlistPanel) return;
+    waitlistPanel.dataset.activeRole = role;
+    for (const tab of roleTabs) {
+      const active = tab.dataset.roleTab === role;
+      tab.setAttribute("aria-selected", String(active));
+      tab.classList.toggle("bg-[var(--nx-black)]", active);
+      tab.classList.toggle("text-white", active);
+      tab.classList.toggle("bg-transparent", !active);
+      tab.classList.toggle("text-[var(--nx-text-secondary)]", !active);
+    }
+    if (shopField) {
+      shopField.hidden = role !== "vendedor";
+    }
   };
 
-  syncSubmitLabel();
-  waitlistEmail?.addEventListener("input", syncSubmitLabel);
+  for (const tab of roleTabs) {
+    tab.addEventListener("click", () => {
+      const role = tab.dataset.roleTab === "vendedor" ? "vendedor" : "comprador";
+      selectWaitlistRole(role);
+    });
+  }
 
+  const merchantCta = root.querySelector<HTMLAnchorElement>("#cta-soy-comercio");
+  merchantCta?.addEventListener("click", () => {
+    selectWaitlistRole("vendedor");
+    const shopInput = root.querySelector<HTMLInputElement>("#waitlist-shop-name");
+    window.setTimeout(() => {
+      shopInput?.focus({ preventScroll: true });
+    }, 250);
+  });
+
+  const waitlistForm = root.querySelector<HTMLFormElement>("#waitlist-preview-form");
+  const waitlistStatus = root.querySelector<HTMLElement>("#waitlist-preview-status");
   waitlistForm?.addEventListener("submit", (event) => {
     event.preventDefault();
     if (!waitlistStatus) return;
-    const hasEmail = (waitlistEmail?.value.trim().length ?? 0) > 0;
-    const zoneLabel =
-      waitlistZone instanceof HTMLSelectElement && waitlistZone.value
-        ? waitlistZone.value
-        : "AMBA";
-    waitlistStatus.textContent = hasEmail
-      ? `Registro con aviso por email (${zoneLabel}, vista previa): vamos a habilitar el envío real en la próxima etapa.`
-      : `Interés anónimo registrado para ${zoneLabel} sin datos personales (vista previa): el almacenamiento se habilita en la próxima etapa.`;
+    const activeRole = waitlistPanel?.dataset.activeRole === "vendedor" ? "comercio" : "comprador";
+    waitlistStatus.textContent = `Registro de vista previa (${activeRole}): estamos habilitando el almacenamiento de la lista de espera en la próxima etapa.`;
     waitlistStatus.hidden = false;
   });
 
