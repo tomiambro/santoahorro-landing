@@ -34,29 +34,34 @@ export function renderFeaturesSection(): string {
                     <div class="flex items-center justify-between gap-2.5 rounded-2xl bg-white p-3.5 shadow-sm border border-[var(--nx-border-primary)] min-w-0">
                       <div class="min-w-0">
                         <p class="m-0 text-sm font-medium text-[var(--nx-black)] leading-snug">
-                          Supermercado Coto · Caballito
+                          Carnicería Don Julio · San Martín
                         </p>
-                        <p class="m-0 text-xs text-[var(--nx-text-secondary)]">
-                          MODO Galicia · Tope $10.000 / semana
+                        <p class="m-0 text-xs text-[var(--nx-text-secondary)] tabular-nums">
+                          Cuenta DNI · 220 m · Tope $6.000 / semana
                         </p>
                       </div>
-                      <span class="shrink-0 rounded-full bg-[var(--nx-accent-mint)] px-3 py-1 text-xs font-semibold text-[var(--nx-black)]">
-                        25% OFF
+                      <span class="shrink-0 rounded-full bg-[#e8f8ee] px-3 py-1 text-xs font-semibold text-[#14532d] tabular-nums">
+                        35% OFF
                       </span>
                     </div>
 
                     <div class="flex items-center justify-between gap-2.5 rounded-2xl bg-white p-3.5 shadow-sm border border-[var(--nx-border-primary)] min-w-0">
                       <div class="min-w-0">
                         <p class="m-0 text-sm font-medium text-[var(--nx-black)] leading-snug">
-                          Carnicería Don Julio · San Martín
+                          Carrefour Express · Caballito
                         </p>
-                        <p class="m-0 text-xs text-[var(--nx-text-secondary)]">
-                          Cuenta DNI · Sábados · Tope $6.000
+                        <p class="m-0 text-xs text-[var(--nx-text-secondary)] tabular-nums">
+                          MODO Galicia · 350 m · Tope $10.000 / semana
                         </p>
                       </div>
-                      <span class="shrink-0 rounded-full bg-[#e8f8ee] px-3 py-1 text-xs font-semibold text-[#14532d]">
-                        35% OFF
+                      <span class="shrink-0 rounded-full bg-[var(--nx-accent-mint)] px-3 py-1 text-xs font-semibold text-[var(--nx-black)] tabular-nums">
+                        25% OFF
                       </span>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] font-medium text-[var(--nx-text-secondary)]">
+                      <span>Por rubro: <strong class="text-[var(--nx-black)] font-medium">Carnes 35%</strong> · Verduras 20%</span>
+                      <span>Un solo lugar: <strong class="text-[var(--nx-black)] font-medium">Carrefour 25%</strong></span>
                     </div>
                   </div>
                 </div>
@@ -70,12 +75,13 @@ export function renderFeaturesSection(): string {
                     </svg>
                   </span>
                   <h3 class="text-2xl sm:text-3xl font-medium tracking-[-0.03em] text-[var(--nx-black)]">
-                    Mapa &ldquo;Activos hoy&rdquo;
+                    Descuentos de &ldquo;Hoy&rdquo;, ordenados por %
                   </h3>
                   <p class="m-0 text-[var(--nx-text-secondary)] leading-relaxed">
-                    Abrís la app y ves directamente los locales con promos vigentes para tus
-                    billeteras y bancos guardados. Cada pin muestra el mejor porcentaje para tus medios de pago
-                    y cuántas promos extra tiene ese comercio.
+                    Abrís la app y ves primero los mejores porcentajes vigentes hoy según tus
+                    billeteras y bancos, la distancia al local más cercano, el tope de reintegro,
+                    dónde comprar cada rubro y el mejor lugar para resolver toda la compra junta.
+                    Además tenés el Mapa interactivo a un toque.
                   </p>
                 </div>
               </div>
@@ -85,16 +91,17 @@ export function renderFeaturesSection(): string {
             <article class="features_card flex flex-col justify-between gap-6 reveal">
               <div class="feature_visual mockup-static flex flex-col gap-3 min-w-0 w-full" aria-hidden="true">
                 <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-medium text-[var(--nx-text-secondary)]">
-                  <span class="inline-flex items-center gap-1.5">
+                  <span class="inline-flex items-center gap-1.5 font-semibold text-[var(--nx-black)]">
+                    <span class="h-1.5 w-1.5 rounded-full bg-[var(--nx-hero-green-mid)]"></span>
                     Oficial
                   </span>
                   <span aria-hidden="true">·</span>
-                  <span>Vecinos</span>
-                  <span aria-hidden="true">·</span>
                   <span class="inline-flex items-center gap-1.5 font-semibold text-[var(--nx-black)]">
                     <span class="h-1.5 w-1.5 rounded-full bg-[var(--nx-hero-green-bright)]"></span>
-                    Comercio
+                    Vecinos
                   </span>
+                  <span aria-hidden="true">·</span>
+                  <span>Comercio (próximamente)</span>
                 </div>
 
                 <div class="rounded-2xl bg-white p-4 shadow-sm border border-[var(--nx-border-primary)] min-w-0">
@@ -107,14 +114,14 @@ export function renderFeaturesSection(): string {
                     </span>
                   </div>
                   <p class="mt-1 mb-3 text-xs text-[var(--nx-text-secondary)]">
-                    15% en Efectivo todos los días · Validación vecinal
+                    15% en Efectivo todos los días · Aporte de Vecinos
                   </p>
                   <div class="flex flex-col gap-1.5">
                     <div class="h-2 w-full overflow-hidden rounded-full bg-[var(--nx-grey-100)]">
                       <div class="h-full w-[95%] rounded-full bg-[var(--nx-hero-green-mid)]"></div>
                     </div>
                     <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                      <span class="font-medium text-[var(--nx-black)]">95% confirmado (18 de 19 vecinos)</span>
+                      <span class="font-medium text-[var(--nx-black)] tabular-nums">95% confirmado (18 de 19 vecinos)</span>
                       <span class="text-[var(--nx-text-secondary)]">Último reporte: hace 2 h</span>
                     </div>
                   </div>
@@ -129,12 +136,12 @@ export function renderFeaturesSection(): string {
                   </svg>
                 </span>
                 <h3 class="text-2xl font-medium tracking-[-0.03em] text-[var(--nx-black)]">
-                  Validado por los vecinos
+                  Oficial, Vecinos y pronto Comercio
                 </h3>
                 <p class="m-0 text-sm sm:text-base text-[var(--nx-text-secondary)] leading-relaxed">
-                  Estilo Waze para descuentos del barrio: cualquier comprador puede sumar un cartel
-                  de efectivo o confirmar si una promo sigue vigente. Si junta reportes negativos,
-                  se oculta sola.
+                  Combinamos promos Oficiales de bancos, billeteras y cadenas con descuentos que
+                  suben los Vecinos —y próximamente cada local como Comercio—. Si una promo junta
+                  reportes negativos, se oculta sola.
                 </p>
               </div>
             </article>
@@ -148,25 +155,37 @@ export function renderFeaturesSection(): string {
                       Mi lista · 4 ítems
                     </span>
                     <span class="text-[11px] text-[var(--nx-text-secondary)]">
-                      Sin cuenta · En tu celu
+                      Etiquetado automático
                     </span>
                   </div>
                   <ul class="m-0 p-0 list-none flex flex-col gap-2 text-xs sm:text-sm">
-                    <li class="flex items-center gap-2.5 text-[var(--nx-grey-300)] line-through">
-                      <span class="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[var(--nx-accent-mint)] text-[10px] text-[#066e4b] no-underline font-bold shrink-0">✓</span>
-                      <span>Tomates perita (verdulería)</span>
+                    <li class="flex items-center justify-between gap-2 text-[var(--nx-grey-300)] line-through">
+                      <span class="flex items-center gap-2 min-w-0">
+                        <span class="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[var(--nx-accent-mint)] text-[10px] text-[#066e4b] no-underline font-bold shrink-0">✓</span>
+                        <span class="truncate">Tomates perita</span>
+                      </span>
+                      <span class="shrink-0 rounded-full bg-[var(--nx-grey-100)] px-2 py-0.5 text-[10px] font-medium text-[var(--nx-text-secondary)] no-underline">Verduras</span>
                     </li>
-                    <li class="flex items-center gap-2.5 text-[var(--nx-black)]">
-                      <span class="inline-flex h-4 w-4 items-center justify-center shrink-0"><span class="h-1.5 w-1.5 rounded-full bg-[#cbd5e1]"></span></span>
-                      <span>Leche descremada x4</span>
+                    <li class="flex items-center justify-between gap-2 text-[var(--nx-black)]">
+                      <span class="flex items-center gap-2 min-w-0">
+                        <span class="inline-flex h-4 w-4 items-center justify-center shrink-0"><span class="h-1.5 w-1.5 rounded-full bg-[#cbd5e1]"></span></span>
+                        <span class="truncate">Leche descremada x4</span>
+                      </span>
+                      <span class="shrink-0 rounded-full bg-[#e8f8ee] px-2 py-0.5 text-[10px] font-medium text-[#14532d]">Lácteos</span>
                     </li>
-                    <li class="flex items-center gap-2.5 text-[var(--nx-black)]">
-                      <span class="inline-flex h-4 w-4 items-center justify-center shrink-0"><span class="h-1.5 w-1.5 rounded-full bg-[#cbd5e1]"></span></span>
-                      <span>Asado / vacío (carnicería)</span>
+                    <li class="flex items-center justify-between gap-2 text-[var(--nx-black)]">
+                      <span class="flex items-center gap-2 min-w-0">
+                        <span class="inline-flex h-4 w-4 items-center justify-center shrink-0"><span class="h-1.5 w-1.5 rounded-full bg-[#cbd5e1]"></span></span>
+                        <span class="truncate">Asado / vacío</span>
+                      </span>
+                      <span class="shrink-0 rounded-full bg-[#a0f4d8]/60 px-2 py-0.5 text-[10px] font-medium text-[#066e4b]">Carnes</span>
                     </li>
-                    <li class="flex items-center gap-2.5 text-[var(--nx-black)]">
-                      <span class="inline-flex h-4 w-4 items-center justify-center shrink-0"><span class="h-1.5 w-1.5 rounded-full bg-[#cbd5e1]"></span></span>
-                      <span>Pan lactal integral</span>
+                    <li class="flex items-center justify-between gap-2 text-[var(--nx-black)]">
+                      <span class="flex items-center gap-2 min-w-0">
+                        <span class="inline-flex h-4 w-4 items-center justify-center shrink-0"><span class="h-1.5 w-1.5 rounded-full bg-[#cbd5e1]"></span></span>
+                        <span class="truncate">Ibuprofeno 400</span>
+                      </span>
+                      <span class="shrink-0 rounded-full bg-[var(--nx-grey-100)] px-2 py-0.5 text-[10px] font-medium text-[var(--nx-black)]">Farmacia</span>
                     </li>
                   </ul>
                 </div>
@@ -180,11 +199,12 @@ export function renderFeaturesSection(): string {
                   </svg>
                 </span>
                 <h3 class="text-2xl font-medium tracking-[-0.03em] text-[var(--nx-black)]">
-                  Lista de compras minimalista
+                  Lista de compras inteligente
                 </h3>
                 <p class="m-0 text-sm sm:text-base text-[var(--nx-text-secondary)] leading-relaxed">
-                  Un bloc rápido para anotar lo que te falta antes de salir, listo aunque estés sin
-                  señal en la góndola. Si iniciás sesión con Google, se sincroniza entre dispositivos.
+                  Anotá lo que te falta aunque estés sin señal: clasificamos cada ítem por rubro
+                  automáticamente (carnes, verduras, lácteos, farmacia y más) para destacarte en
+                  Hoy dónde comprarlo mejor. Sin cuenta, y con sync opcional con Google.
                 </p>
               </div>
             </article>
@@ -196,7 +216,7 @@ export function renderFeaturesSection(): string {
                   <div class="w-full max-w-[21rem] rounded-2xl bg-white p-4 shadow-sm border border-[var(--nx-border-primary)]">
                     <div class="flex items-center justify-between border-b border-[var(--nx-border-primary)] pb-3 mb-3">
                       <span class="text-xs font-semibold text-[var(--nx-black)]">Tus preferencias</span>
-                      <span class="text-[11px] font-medium text-[#066e4b]">Solo etiquetas</span>
+                      <span class="text-[11px] font-medium text-[#066e4b]">Guardado en tu celu</span>
                     </div>
                     <div class="grid grid-cols-2 gap-2 text-xs font-medium">
                       <div class="rounded-lg bg-[var(--nx-grey-100)] text-[var(--nx-black)] px-3 py-2 flex items-center gap-2">
@@ -237,8 +257,9 @@ export function renderFeaturesSection(): string {
                     Privacidad primero, sin cuentas obligatorias
                   </h3>
                   <p class="m-0 text-[var(--nx-text-secondary)] leading-relaxed">
-                    Usa santoahorro sin registrarte. Cuando elegís tus medios de pago, los guardamos únicamente como preferencias visuales: nunca vinculamos
-                    tus bancos ni tus datos financieros.
+                    Usá santoahorro sin registrarte. Tus medios de pago y tu lista se guardan
+                    directamente en tu celular como simples preferencias visuales: nunca vinculamos
+                    tus bancos ni pedimos tarjetas o claves.
                   </p>
                 </div>
               </div>

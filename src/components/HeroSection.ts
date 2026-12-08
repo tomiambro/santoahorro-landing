@@ -11,17 +11,17 @@ export function renderHeroSection(): string {
             <div class="grid grid-cols-1 gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
               <div class="flex flex-col items-start gap-6">
                 <div class="tag-item">
-                  <span>Próximamente · CABA, San Martín y Vicente López</span>
+                  <span>Próximamente · AMBA (CABA y Gran Buenos Aires)</span>
                 </div>
 
                 <h1 class="max-w-[42rem] text-white">
-                  Todos los descuentos de tu barrio, en un solo mapa
+                  Todos los descuentos de tu barrio, listos para hoy
                 </h1>
 
                 <p class="max-w-[35rem] text-base sm:text-lg text-white/90 tracking-[-0.02em] leading-relaxed m-0">
-                  Conocé al instante las mejores promos vigentes en supermercados, verdulerías,
-                  carnicerías y almacenes según tus billeteras y bancos (MODO, Cuenta DNI,
-                  Mercado Pago, efectivo y más).
+                  Abrís la app y ves primero los mejores porcentajes vigentes hoy en supermercados,
+                  verdulerías, carnicerías, panaderías y farmacias según tus billeteras y bancos
+                  (MODO, Cuenta DNI, Mercado Pago, efectivo y más).
                 </p>
 
                 <div class="flex flex-wrap items-center gap-4 pt-1">
@@ -59,7 +59,7 @@ export function renderHeroSection(): string {
                   <div class="hero-phone_screen">
                     <!-- Dynamic Island & Status Bar -->
                     <div class="flex items-center justify-between px-5 pt-3 pb-2 bg-white border-b border-[#efeff2]">
-                      <span class="text-[11px] font-semibold text-[#131313]">9:41</span>
+                      <span class="text-[11px] font-semibold text-[#131313] tabular-nums">9:41</span>
                       <span class="h-4 w-20 rounded-full bg-[#131313]" aria-hidden="true"></span>
                       <span class="text-[10px] font-medium text-[#505050]">4G</span>
                     </div>
@@ -67,7 +67,7 @@ export function renderHeroSection(): string {
                     <!-- App Filter Strip -->
                     <div class="bg-white px-3.5 py-2.5 border-b border-[#efeff2]">
                       <div class="flex items-center justify-between gap-2 mb-1.5">
-                        <span class="text-xs font-semibold text-[#131313] tracking-[-0.02em]">Activos hoy · Mi barrio</span>
+                        <span class="text-xs font-semibold text-[#131313] tracking-[-0.02em]">Hoy · AMBA</span>
                         <span class="text-[10px] font-medium text-[#707070]">Jueves</span>
                       </div>
                       <div class="flex items-center gap-2.5 overflow-hidden text-[10px] font-medium text-[#505050]">
@@ -86,64 +86,74 @@ export function renderHeroSection(): string {
                       </div>
                     </div>
 
-                    <!-- Desaturated Stylized Neighborhood Map -->
-                    <div class="relative h-64 w-full bg-[#edf1f4] overflow-hidden">
-                      <svg viewBox="0 0 320 260" class="h-full w-full block" role="img" aria-label="Mapa con descuentos del barrio">
-                        <rect width="320" height="260" fill="#eef1f4" />
-                        <!-- Parks -->
-                        <rect x="22" y="18" width="76" height="52" rx="12" fill="#dcebe2" />
-                        <rect x="218" y="156" width="84" height="62" rx="14" fill="#dcebe2" />
-                        <!-- Avenues & Neighborhood Blocks -->
-                        <path d="M0 78 L320 42" stroke="#ffffff" stroke-width="10" />
-                        <path d="M0 158 L320 132" stroke="#ffffff" stroke-width="8" />
-                        <path d="M88 0 L122 260" stroke="#ffffff" stroke-width="10" />
-                        <path d="M214 0 L192 260" stroke="#ffffff" stroke-width="8" />
-                        <path d="M0 218 L320 198" stroke="#ffffff" stroke-width="6" />
-                        <path d="M36 0 L52 260" stroke="#ffffff" stroke-width="5" />
-                        <text x="128" y="62" fill="#8d96a0" font-size="8" font-family="Inter, sans-serif" transform="rotate(-6 128 62)">Av. Cabildo</text>
-                        <text x="142" y="144" fill="#8d96a0" font-size="8" font-family="Inter, sans-serif" transform="rotate(-5 142 144)">Av. Maipú</text>
-                      </svg>
-
-                      <!-- Map Pins -->
-                      <div class="absolute left-7 top-14 flex items-center gap-1 rounded-full bg-[#16a34a] px-2.5 py-1 text-[11px] font-semibold text-white shadow-md ring-2 ring-white">
-                        <span>35%</span>
-                        <span class="rounded-full bg-white/25 px-1 text-[9px]">+2</span>
+                    <!-- Hoy Prioritized Feed (Section 1: Ranked by % off) -->
+                    <div class="bg-[#f5f7f9] px-3 pt-2.5 pb-2.5 flex flex-col gap-2">
+                      <div class="flex items-center justify-between px-0.5">
+                        <span class="text-[10px] font-semibold uppercase tracking-[0.06em] text-[#505050]">
+                          Mejores descuentos hoy
+                        </span>
+                        <span class="text-[10px] font-medium text-[#066e4b]">Ver todos</span>
                       </div>
 
-                      <div class="absolute right-8 top-12 rounded-full bg-[#00b87c] px-2.5 py-1 text-[11px] font-semibold text-white shadow-md ring-2 ring-white">
-                        25%
+                      <div class="flex items-center justify-between gap-2 rounded-xl bg-white px-2.5 py-2 border border-[#e7eaee]">
+                        <div class="min-w-0">
+                          <p class="m-0 text-[11px] font-semibold text-[#131313] truncate">Carnicería Don Julio</p>
+                          <p class="m-0 text-[9px] text-[#505050] tabular-nums truncate">Cuenta DNI · 220 m · Tope $6.000</p>
+                        </div>
+                        <span class="shrink-0 rounded-full bg-[#16a34a] px-2 py-0.5 text-[10px] font-semibold text-white tabular-nums">35%</span>
                       </div>
 
-                      <div class="absolute left-1/2 top-28 -translate-x-1/2 rounded-full bg-[#009ee3] px-2.5 py-1 text-[11px] font-semibold text-white shadow-md ring-2 ring-white">
-                        20%
+                      <div class="flex items-center justify-between gap-2 rounded-xl bg-white px-2.5 py-2 border border-[#e7eaee]">
+                        <div class="min-w-0">
+                          <p class="m-0 text-[11px] font-semibold text-[#131313] truncate">Carrefour Express</p>
+                          <p class="m-0 text-[9px] text-[#505050] tabular-nums truncate">MODO Galicia · 350 m · Tope $10.000</p>
+                        </div>
+                        <span class="shrink-0 inline-flex items-center gap-1 rounded-full bg-[#00b87c] px-2 py-0.5 text-[10px] font-semibold text-white tabular-nums">
+                          <span>25%</span>
+                          <span class="rounded-full bg-white/25 px-1 text-[8px]">+2</span>
+                        </span>
                       </div>
 
-                      <div class="absolute left-10 bottom-10 rounded-full bg-[#f59e0b] px-2.5 py-1 text-[11px] font-semibold text-[#131313] shadow-md ring-2 ring-white">
-                        15%
+                      <div class="flex items-center justify-between gap-2 rounded-xl bg-white px-2.5 py-2 border border-[#e7eaee]">
+                        <div class="min-w-0">
+                          <p class="m-0 text-[11px] font-semibold text-[#131313] truncate">Farmacity</p>
+                          <p class="m-0 text-[9px] text-[#505050] tabular-nums truncate">Mercado Pago · 480 m · Tope $8.000</p>
+                        </div>
+                        <span class="shrink-0 rounded-full bg-[#009ee3] px-2 py-0.5 text-[10px] font-semibold text-white tabular-nums">20%</span>
                       </div>
 
-                      <div class="absolute right-10 bottom-8 flex items-center gap-1 rounded-full bg-[#6366f1] px-2.5 py-1 text-[11px] font-semibold text-white shadow-md ring-2 ring-white">
-                        <span>10%</span>
-                        <span class="rounded-full bg-white/25 px-1 text-[9px]">+1</span>
+                      <!-- Section 2: Dónde comprar hoy -->
+                      <div class="pt-0.5 flex flex-col gap-1">
+                        <span class="text-[9px] font-semibold uppercase tracking-[0.06em] text-[#505050] px-0.5">
+                          Dónde comprar hoy
+                        </span>
+                        <div class="grid grid-cols-2 gap-1.5 text-[10px]">
+                          <div class="rounded-lg bg-white px-2 py-1.5 border border-[#e7eaee] flex items-center justify-between gap-1">
+                            <span class="font-medium text-[#131313] truncate">Carnes</span>
+                            <span class="font-semibold text-[#066e4b] tabular-nums">35%</span>
+                          </div>
+                          <div class="rounded-lg bg-white px-2 py-1.5 border border-[#e7eaee] flex items-center justify-between gap-1">
+                            <span class="font-medium text-[#131313] truncate">Verduras</span>
+                            <span class="font-semibold text-[#066e4b] tabular-nums">20%</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Section 3: Un solo lugar -->
+                      <div class="rounded-xl bg-white px-2.5 py-1.5 border border-[#e7eaee] flex items-center justify-between gap-2 text-[10px]">
+                        <div class="min-w-0">
+                          <span class="block text-[9px] uppercase tracking-[0.05em] text-[#505050] font-semibold">En un solo lugar</span>
+                          <span class="font-semibold text-[#131313] truncate">Carrefour Express · 350 m</span>
+                        </div>
+                        <span class="shrink-0 rounded-full bg-[#a0f4d8] px-2 py-0.5 text-[9px] font-semibold text-[#131313] tabular-nums">25% OFF</span>
                       </div>
                     </div>
 
-                    <!-- Mini Bottom Deal Sheet -->
-                    <div class="bg-white p-3.5 border-t border-[#efeff2]">
-                      <div class="mx-auto mb-2.5 h-1 w-8 rounded-full bg-[#d4d8dd]"></div>
-                      <div class="flex items-start justify-between gap-2">
-                        <div>
-                          <p class="m-0 text-xs font-semibold text-[#131313]">Supermercado del Barrio</p>
-                          <p class="m-0 text-[10px] text-[#505050]">MODO · Banco Galicia · Hoy</p>
-                        </div>
-                        <span class="rounded-full bg-[#a0f4d8] px-2 py-0.5 text-[11px] font-semibold text-[#131313] shrink-0">
-                          25% OFF
-                        </span>
-                      </div>
-                      <div class="mt-2.5 flex items-center justify-between gap-2 rounded-lg bg-[#f7f7f7] px-2.5 py-1.5 text-[10px] text-[#505050]">
-                        <span>¿Está disponible hoy?</span>
-                        <span class="font-semibold text-[#066e4b]">95% confirmado · 18 vecinos</span>
-                      </div>
+                    <!-- 3-Tab Bottom Navigation -->
+                    <div class="grid grid-cols-3 gap-1 bg-white px-2.5 py-2 border-t border-[#efeff2] text-center text-[10px] font-medium">
+                      <span class="rounded-full bg-[#a0f4d8] py-1 font-semibold text-[#066e4b]">Hoy</span>
+                      <span class="py-1 text-[#505050]">Mapa</span>
+                      <span class="py-1 text-[#505050]">Lista</span>
                     </div>
                   </div>
                 </div>
@@ -152,13 +162,13 @@ export function renderHeroSection(): string {
                 <div class="grid grid-cols-2 gap-3 w-full max-w-[23rem] lg:contents" aria-hidden="true">
                   <div class="hero-float-card hero-float-card--right mockup-static p-3.5">
                     <div class="flex items-center justify-between gap-2">
-                      <span class="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#505050]">Vecinos</span>
-                      <span class="shrink-0 whitespace-nowrap rounded-full bg-[#a0f4d8] px-2 py-0.5 text-[10px] font-semibold text-[#131313]">96% OK</span>
+                      <span class="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#505050]">Comprá carnes en</span>
+                      <span class="shrink-0 whitespace-nowrap rounded-full bg-[#a0f4d8] px-2 py-0.5 text-[10px] font-semibold text-[#131313] tabular-nums">35% OFF</span>
                     </div>
                     <p class="mt-1.5 mb-0 text-xs font-semibold text-[#131313] leading-snug">
-                      ¿Está disponible este descuento?
+                      Carnicería Don Julio
                     </p>
-                    <p class="mt-1 mb-0 text-[11px] text-[#505050]">Validado hace 2 h</p>
+                    <p class="mt-1 mb-0 text-[11px] text-[#505050] tabular-nums">Cuenta DNI · 220 m · Vecinos</p>
                   </div>
 
                   <div class="hero-float-card hero-float-card--left mockup-static p-3.5">
@@ -168,10 +178,10 @@ export function renderHeroSection(): string {
                           <path d="M20 6 9 17l-5-5" />
                         </svg>
                       </span>
-                      <span class="text-xs font-semibold text-[#131313]">MODO · Galicia</span>
+                      <span class="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#505050]">En un solo lugar</span>
                     </div>
-                    <p class="mt-1.5 mb-0 text-sm font-semibold text-[#131313]">25% de reintegro</p>
-                    <p class="mt-0.5 mb-0 text-[11px] text-[#505050]">Tope $10.000 / sem</p>
+                    <p class="mt-1.5 mb-0 text-sm font-semibold text-[#131313]">Carrefour Express · 25%</p>
+                    <p class="mt-0.5 mb-0 text-[11px] text-[#505050] tabular-nums">MODO Galicia · Tope $10.000</p>
                   </div>
                 </div>
               </div>
