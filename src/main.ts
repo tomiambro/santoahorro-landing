@@ -4,7 +4,9 @@ import { renderLandingPage } from "./components/LandingPage";
 const root = document.querySelector<HTMLDivElement>("#app");
 
 if (root) {
-  root.innerHTML = renderLandingPage();
+  if (root.children.length === 0) {
+    root.innerHTML = renderLandingPage();
+  }
 
   // 1. Mobile navigation drawer
   const menuToggle = root.querySelector<HTMLButtonElement>("#mobile-menu-toggle");
