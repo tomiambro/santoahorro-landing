@@ -149,7 +149,7 @@ export function renderWaitlistSection(): string {
               >
                 <div class="flex flex-col gap-1.5">
                   <label for="waitlist-email" class="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--nx-black)]">
-                    Tu email
+                    Tu email (opcional)
                   </label>
                   <input
                     id="waitlist-email"
@@ -188,7 +188,7 @@ export function renderWaitlistSection(): string {
                 </div>
 
                 <button type="submit" class="button-icon button-icon--dark w-full mt-1">
-                  <span>Reservar mi lugar</span>
+                  <span>Me interesa</span>
                   <span class="button-icon_circle" aria-hidden="true">
                     <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
                       <path

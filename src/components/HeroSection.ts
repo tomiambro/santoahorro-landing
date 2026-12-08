@@ -11,7 +11,7 @@ export function renderHeroSection(): string {
             <div class="grid grid-cols-1 gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
               <div class="flex flex-col items-start gap-6">
                 <div class="tag-item">
-                  <span>Próximamente · CABA, San Martín y Vicente López</span>
+                  <span>Próximamente · AMBA</span>
                 </div>
 
                 <h1 class="max-w-[42rem] text-white">
@@ -26,7 +26,7 @@ export function renderHeroSection(): string {
 
                 <div class="flex flex-wrap items-center gap-4 pt-1">
                   <a href="#lista-espera" class="button-icon">
-                    <span>Sumarme a la lista</span>
+                    <span>Ir a la app</span>
                     <span class="button-icon_circle" aria-hidden="true">
                       <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
                         <path

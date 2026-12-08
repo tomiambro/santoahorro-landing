@@ -85,7 +85,7 @@ export function renderImpactsSection(): string {
                     48<span class="text-[var(--nx-grey-300)]"> + 2</span>
                   </div>
                   <p class="m-0 text-sm text-[var(--nx-text-secondary)]">
-                    barrios de CABA más San Martín y Vicente López en la primera etapa
+                    barrios de AMBA en la primera etapa
                   </p>
                 </div>
               </div>
