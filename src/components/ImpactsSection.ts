@@ -67,7 +67,7 @@ export function renderImpactsSection(): string {
 
               <div class="flex flex-col gap-2">
                 <p class="m-0 text-lg sm:text-xl font-medium tracking-[-0.02em] text-white leading-snug">
-                  Basta de enterarte en la caja que el descuento ya no está disponible.
+                  Basta de enterarte en la caja de que el descuento ya no está disponible.
                 </p>
               </div>
             </div>

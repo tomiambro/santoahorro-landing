@@ -115,8 +115,8 @@ export function renderWaitlistSection(): string {
                   Sumate a la lista de espera
                 </h2>
                 <p class="m-0 text-sm sm:text-base text-[var(--nx-text-secondary)] leading-relaxed">
-                  Avisamos por orden de barrio cuando abramos la beta en CABA, San Martín y Vicente
-                  López—tanto para compradores como para comercios locales.
+                  Vamos a avisar por orden de barrio cuando abramos la beta en CABA, San Martín y Vicente
+                  López, tanto para compradores como para comercios locales.
                 </p>
 
                 <div class="inline-flex rounded-full bg-[var(--nx-grey-100)] p-1 border border-[var(--nx-border-primary)]" role="tablist" aria-label="Tipo de registro">
