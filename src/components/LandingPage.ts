@@ -1,3 +1,4 @@
+import { DEFAULT_BRAND_ICON, type BrandIconVariant } from "./BrandMark";
 import { renderEcosystemStrip } from "./EcosystemStrip";
 import { renderFaqSection, renderWaitlistSection } from "./FaqAndWaitlistSection";
 import { renderFeaturesSection } from "./FeaturesSection";
@@ -7,11 +8,11 @@ import { renderHowItWorksSection } from "./HowItWorksSection";
 import { renderImpactsSection } from "./ImpactsSection";
 import { renderMerchantsSection } from "./MerchantsSection";
 
-export function renderLandingPage(): string {
+export function renderLandingPage(brandIcon: BrandIconVariant = DEFAULT_BRAND_ICON): string {
   return `
     <div class="page-shell">
       <main>
-        ${renderHeroSection()}
+        ${renderHeroSection(brandIcon)}
         ${renderEcosystemStrip()}
         ${renderImpactsSection()}
         ${renderFeaturesSection()}
@@ -20,7 +21,7 @@ export function renderLandingPage(): string {
         ${renderFaqSection()}
         ${renderWaitlistSection()}
       </main>
-      ${renderFooter()}
+      ${renderFooter(brandIcon)}
     </div>
   `;
 }

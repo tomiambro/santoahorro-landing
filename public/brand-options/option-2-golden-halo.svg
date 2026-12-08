@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <clipPath id="opt2-clip">
+      <rect width="64" height="64" rx="16" />
+    </clipPath>
+    <radialGradient id="opt2-aura" cx="50%" cy="24%" r="48%">
+      <stop offset="0%" stop-color="#FCD34D" stop-opacity="0.30" />
+      <stop offset="100%" stop-color="#FCD34D" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#131313" />
+  <g clip-path="url(#opt2-clip)">
+    <circle cx="32" cy="15" r="24" fill="url(#opt2-aura)" />
+  </g>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
+  <ellipse
+    cx="32"
+    cy="14.5"
+    rx="12"
+    ry="3.4"
+    transform="rotate(-11 32 14.5)"
+    stroke="#FCD34D"
+    stroke-width="3.4"
+  />
+  <ellipse
+    cx="32"
+    cy="14.5"
+    rx="12"
+    ry="3.4"
+    transform="rotate(-11 32 14.5)"
+    stroke="#FEF3C7"
+    stroke-width="1.1"
+    stroke-opacity="0.7"
+  />
+  <path
+    d="M32 22.5C25.373 22.5 20 27.873 20 34.5C20 43.1 32 55 32 55C32 55 44 43.1 44 34.5C44 27.873 38.627 22.5 32 22.5Z"
+    fill="#A0F4D8"
+  />
+  <circle cx="32" cy="34.5" r="4.8" fill="#131313" />
+</svg>

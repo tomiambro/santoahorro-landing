@@ -1,10 +1,20 @@
 import "./styles/main.css";
+import { getBrandIconOption, resolveBrandIconVariant } from "./components/BrandMark";
 import { renderLandingPage } from "./components/LandingPage";
 
 const root = document.querySelector<HTMLDivElement>("#app");
 
 if (root) {
-  root.innerHTML = renderLandingPage();
+  const params = new URLSearchParams(window.location.search);
+  const brandIcon = resolveBrandIconVariant(window.location.search);
+  if (params.has("logo")) {
+    const faviconLink = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+    if (faviconLink) {
+      faviconLink.href = getBrandIconOption(brandIcon).faviconPath;
+    }
+  }
+
+  root.innerHTML = renderLandingPage(brandIcon);
 
   // 1. Mobile navigation drawer
   const menuToggle = root.querySelector<HTMLButtonElement>("#mobile-menu-toggle");

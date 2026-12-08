@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <clipPath id="opt3-clip">
+      <rect width="64" height="64" rx="16" />
+    </clipPath>
+    <radialGradient id="opt3-aura" cx="50%" cy="22%" r="50%">
+      <stop offset="0%" stop-color="#14B885" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#14B885" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="opt3-pin" x1="32" y1="21.5" x2="32" y2="55.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A0F4D8" />
+      <stop offset="100%" stop-color="#14B885" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#131313" />
+  <g clip-path="url(#opt3-clip)">
+    <circle cx="32" cy="14" r="24" fill="url(#opt3-aura)" />
+  </g>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
+  <ellipse cx="32" cy="13.5" rx="12.5" ry="3.4" stroke="#A0F4D8" stroke-width="3.2" />
+  <ellipse cx="32" cy="13.5" rx="12.5" ry="3.4" stroke="#E6FFF7" stroke-width="1" stroke-opacity="0.65" />
+  <path
+    d="M32 21.5C25.096 21.5 19.5 27.096 19.5 34C19.5 42.9 32 55.5 32 55.5C32 55.5 44.5 42.9 44.5 34C44.5 27.096 38.904 21.5 32 21.5Z"
+    fill="url(#opt3-pin)"
+  />
+  <path
+    d="M32 27 Q33.6 32.4 39 34 Q33.6 35.6 32 41 Q30.4 35.6 25 34 Q30.4 32.4 32 27 Z"
+    fill="#131313"
+  />
+</svg>
