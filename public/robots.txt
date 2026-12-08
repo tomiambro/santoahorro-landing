@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://santoahorro.ar/sitemap.xml

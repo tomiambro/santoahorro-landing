@@ -1,10 +1,10 @@
-interface FaqItem {
+export interface FaqItem {
   id: string;
   question: string;
   answer: string;
 }
 
-const faqs: FaqItem[] = [
+export const faqs: FaqItem[] = [
   {
     id: "faq-gratis",
     question: "¿Es gratis usar santoahorro?",
