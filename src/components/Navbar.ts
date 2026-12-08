@@ -1,3 +1,5 @@
+import { renderBrandMarkSvg } from "./BrandMark";
+
 export function renderNavbar(): string {
   return `
     <header class="navbar">
@@ -9,16 +11,10 @@ export function renderNavbar(): string {
               class="inline-flex items-center gap-2.5 text-white no-underline font-medium tracking-[-0.03em] text-lg shrink-0"
             >
               <span
-                class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--nx-accent-mint)] text-[var(--nx-black)]"
+                class="inline-flex h-8 w-8 items-center justify-center shrink-0"
                 aria-hidden="true"
               >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                  <path
-                    d="M12 3C8.134 3 5 6.134 5 10c0 5.25 7 11.5 7 11.5s7-6.25 7-11.5c0-3.866-3.134-7-7-7Z"
-                    fill="currentColor"
-                  />
-                  <circle cx="12" cy="10" r="2.75" fill="#131313" />
-                </svg>
+                ${renderBrandMarkSvg()}
               </span>
               <span>santoahorro.ar</span>
             </a>
