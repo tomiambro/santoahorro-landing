@@ -41,7 +41,7 @@ export function renderMerchantsSection(): string {
 
               <div class="rounded-2xl border border-white/15 bg-white/[0.06] p-6 flex flex-col gap-4">
                 <div class="flex items-center justify-between gap-3">
-                  <span class="text-sm font-medium text-white">Perfil Verificado</span>
+                  <span class="text-sm font-medium text-white">Perfil verificado</span>
                   <span class="rounded-full bg-[var(--nx-accent-mint)] px-2.5 py-1 text-[11px] font-semibold text-[var(--nx-black)]">
                     $0 / mes
                   </span>

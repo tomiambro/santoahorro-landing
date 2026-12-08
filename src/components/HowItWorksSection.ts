@@ -53,7 +53,7 @@ const steps: StepSpec[] = [
     badge: "Paso 3",
     title: "Confirmá y compartí promos del barrio",
     description:
-      "Al pasar por caja validás si el descuento sigue activo o sumá un comercio nuevo en segundos.",
+      "Al pasar por caja validá si el descuento sigue activo o sumá un comercio nuevo en segundos.",
     visualHtml: `
       <span class="flex flex-col justify-center gap-2.5 rounded-xl bg-white p-4 border border-[var(--nx-border-primary)] shadow-sm h-full">
         <span class="text-xs font-medium text-[var(--nx-black)]">¿Está disponible este descuento?</span>
