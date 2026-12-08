@@ -46,10 +46,9 @@ The landing page and the web app intentionally use **two distinct visual systems
 
 *(For all `santoahorro-app` product & architecture specs, refer to the North Star Document in Linear.)*
 
-- **Deferred Domain & Live Deploy:** Hold off on purchasing `santoahorro.ar` and enabling live Cloudflare production deployment until the landing page design is reviewed and approved.
 - **Exact Launch Geography (Phase 0 & Phase 1):** All **48 CABA `barrios` + San Martín + Vicente López**.
 - **Landing Stack & Waitlist Exception:** `santoahorro-landing` uses Vite + TypeScript + Tailwind CSS on **Cloudflare Pages** (free plan; `wrangler.toml` must use Pages-compatible keys only—no Worker `main`/`routes`). Lightweight **Cloudflare Pages Functions + D1/KV** + Turnstile are permitted *exclusively* for the Phase 0 waitlist (`PER-156`) so Phase 0 stays decoupled from the Phase 1 Django backend.
-- **CI Resilience:** Gate Cloudflare Pages deploy steps cleanly when `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` secrets are not yet configured so PR CI builds stay green.
+- **Cloudflare Pages & CI Deploys:** `santoahorro.ar` is live on Cloudflare Pages; pushes to `main` deploy to production and same-repo PRs deploy preview URLs. Keep deploy steps gracefully gated when Cloudflare secrets are unavailable (e.g., fork PRs).
 
 ---
 
