@@ -21,7 +21,7 @@ export function renderFooter(): string {
                 <span>santoahorro.ar</span>
               </div>
               <p class="m-0 text-sm text-[var(--nx-grey-200)] leading-relaxed">
-                Encontrá todos los descuentos de tu barrio en un solo mapa—hecho para hacer las
+                Encontrá todos los descuentos de tu barrio en un solo mapa. Hecho para hacer las
                 compras del día a día más simples en Argentina.
               </p>
             </div>

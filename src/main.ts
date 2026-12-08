@@ -32,10 +32,29 @@ if (root) {
     }
   });
 
-  // 2. Interactive 3-step How-It-Works panel
+  // 2. Interactive 3-step How-It-Works panel (desktop >= 992px only; mobile stacked steps are static)
+  const desktopWorksMedia = window.matchMedia("(min-width: 992px)");
   const stepButtons = Array.from(root.querySelectorAll<HTMLButtonElement>(".works_step"));
+
+  const syncWorksSteps = () => {
+    const isDesktop = desktopWorksMedia.matches;
+    for (const btn of stepButtons) {
+      if (isDesktop) {
+        btn.removeAttribute("tabindex");
+        btn.setAttribute("aria-pressed", String(btn.classList.contains("is-active")));
+      } else {
+        btn.setAttribute("tabindex", "-1");
+        btn.removeAttribute("aria-pressed");
+      }
+    }
+  };
+
+  syncWorksSteps();
+  desktopWorksMedia.addEventListener("change", syncWorksSteps);
+
   for (const btn of stepButtons) {
     btn.addEventListener("click", () => {
+      if (!desktopWorksMedia.matches) return;
       for (const other of stepButtons) {
         const isTarget = other === btn;
         other.classList.toggle("is-active", isTarget);
@@ -106,15 +125,6 @@ if (root) {
 
   // 5. Progressive reveal observer
   const revealEls = Array.from(root.querySelectorAll<HTMLElement>(".reveal"));
-  const markVisibleInView = () => {
-    const thresholdY = window.innerHeight * 0.98;
-    for (const el of revealEls) {
-      if (el.classList.contains("is-visible")) continue;
-      if (el.getBoundingClientRect().top <= thresholdY) {
-        el.classList.add("is-visible");
-      }
-    }
-  };
 
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
@@ -126,14 +136,27 @@ if (root) {
           }
         }
       },
-      { threshold: 0.08 },
+      { threshold: 0.01 },
     );
+
+    const markVisibleInView = () => {
+      const thresholdY = window.innerHeight * 0.98;
+      for (const el of revealEls) {
+        if (el.classList.contains("is-visible")) continue;
+        if (el.getBoundingClientRect().top <= thresholdY) {
+          el.classList.add("is-visible");
+          observer.unobserve(el);
+        }
+      }
+    };
 
     for (const el of revealEls) {
       observer.observe(el);
     }
 
     markVisibleInView();
+    window.addEventListener("scroll", markVisibleInView, { passive: true });
+    window.addEventListener("resize", markVisibleInView, { passive: true });
     window.addEventListener("hashchange", markVisibleInView);
   } else {
     for (const el of revealEls) {
