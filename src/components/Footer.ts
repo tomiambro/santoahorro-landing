@@ -1,6 +1,6 @@
-import { DEFAULT_BRAND_ICON, renderBrandMarkSvg, type BrandIconVariant } from "./BrandMark";
+import { renderBrandMarkSvg } from "./BrandMark";
 
-export function renderFooter(brandIcon: BrandIconVariant = DEFAULT_BRAND_ICON): string {
+export function renderFooter(): string {
   return `
     <footer class="footer padding-section-medium mt-4">
       <div class="padding-global">
@@ -12,7 +12,7 @@ export function renderFooter(brandIcon: BrandIconVariant = DEFAULT_BRAND_ICON): 
                   class="inline-flex h-7 w-7 items-center justify-center shrink-0"
                   aria-hidden="true"
                 >
-                  ${renderBrandMarkSvg(brandIcon, "footer-top-brand")}
+                  ${renderBrandMarkSvg()}
                 </span>
                 <span>santoahorro.ar</span>
               </div>
@@ -54,7 +54,7 @@ export function renderFooter(brandIcon: BrandIconVariant = DEFAULT_BRAND_ICON): 
                 class="inline-flex h-11 w-11 sm:h-14 sm:w-14 items-center justify-center shrink-0"
                 aria-hidden="true"
               >
-                ${renderBrandMarkSvg(brandIcon, "footer-wordmark-brand")}
+                ${renderBrandMarkSvg()}
               </span>
               <span class="footer_wordmark">santoahorro</span>
             </div>

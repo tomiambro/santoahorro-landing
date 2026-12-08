@@ -1,10 +1,9 @@
-import { DEFAULT_BRAND_ICON, type BrandIconVariant } from "./BrandMark";
 import { renderNavbar } from "./Navbar";
 
-export function renderHeroSection(brandIcon: BrandIconVariant = DEFAULT_BRAND_ICON): string {
+export function renderHeroSection(): string {
   return `
     <section class="section_hero">
-      ${renderNavbar(brandIcon)}
+      ${renderNavbar()}
 
       <div class="hero_body">
         <div class="padding-global">

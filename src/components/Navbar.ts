@@ -1,6 +1,6 @@
-import { DEFAULT_BRAND_ICON, renderBrandMarkSvg, type BrandIconVariant } from "./BrandMark";
+import { renderBrandMarkSvg } from "./BrandMark";
 
-export function renderNavbar(brandIcon: BrandIconVariant = DEFAULT_BRAND_ICON): string {
+export function renderNavbar(): string {
   return `
     <header class="navbar">
       <div class="padding-global">
@@ -14,7 +14,7 @@ export function renderNavbar(brandIcon: BrandIconVariant = DEFAULT_BRAND_ICON): 
                 class="inline-flex h-8 w-8 items-center justify-center shrink-0"
                 aria-hidden="true"
               >
-                ${renderBrandMarkSvg(brandIcon, "nav-brand")}
+                ${renderBrandMarkSvg()}
               </span>
               <span>santoahorro.ar</span>
             </a>
