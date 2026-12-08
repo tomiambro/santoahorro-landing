@@ -54,9 +54,7 @@ export function buildStructuredDataGraph() {
         description:
           "Mapa de descuentos y promociones bancarias vigentes hoy en supermercados, verdulerías, carnicerías y almacenes de CABA, San Martín y Vicente López, filtrado por MODO, Cuenta DNI, Mercado Pago, bancos y efectivo sin vincular tarjetas.",
         areaServed: [
-          "Ciudad Autónoma de Buenos Aires",
-          "San Martín",
-          "Vicente López",
+          "Área Metropolitana de Buenos Aires",
         ],
         offers: {
           "@type": "Offer",
@@ -71,7 +69,7 @@ export function buildStructuredDataGraph() {
         "@type": "WebPage",
         "@id": `${SITE_URL}#webpage`,
         url: SITE_URL,
-        name: "santoahorro.ar — Todos los descuentos de tu barrio en un mapa",
+        name: "santoahorro.ar — Todos los descuentos de tu barrio en un solo lugar",
         inLanguage: "es-AR",
         isPartOf: {
           "@id": `${SITE_URL}#website`,

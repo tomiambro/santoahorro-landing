@@ -21,7 +21,7 @@ export const faqs: FaqItem[] = [
     id: "faq-zonas",
     question: "¿En qué zonas funciona al inicio?",
     answer:
-      "Lanzamos primero en los 48 barrios de CABA, más San Martín y Vicente López, cubriendo supermercados, almacenes, verdulerías, carnicerías, dietéticas y farmacias. Luego iremos sumando el resto de AMBA y el país.",
+      "Lanzamos primero en AMBA, cubriendo supermercados, almacenes, verdulerías, carnicerías, dietéticas y farmacias. Luego iremos sumando el resto de AMBA y el país.",
   },
   {
     id: "faq-vigencia",

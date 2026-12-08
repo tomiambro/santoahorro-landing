@@ -15,7 +15,7 @@ export function renderHeroSection(): string {
                 </div>
 
                 <h1 class="max-w-[42rem] text-white">
-                  Todos los descuentos de tu barrio, en un solo mapa
+                  Todos los descuentos de tu barrio, en un solo lugar
                 </h1>
 
                 <p class="max-w-[35rem] text-base sm:text-lg text-white/90 tracking-[-0.02em] leading-relaxed m-0">
