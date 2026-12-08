@@ -22,7 +22,7 @@ export const BRAND_ICON_OPTIONS: readonly BrandIconOption[] = [
     id: "golden-halo",
     shortParam: "2",
     name: "Aureola Dorada",
-    tagline: "Aureola dorada inclinada (-11°) con aura cálida sobre pin menta",
+    tagline: "Aureola dorada inclinada (-11°) limpia sobre pin menta",
     faviconPath: "/brand-options/option-2-golden-halo.svg",
   },
   {
@@ -56,19 +56,7 @@ function renderBrandMarkInner(variant: BrandIconVariant, idPrefix: string): stri
 
   if (variant === "golden-halo") {
     return `
-      <defs>
-        <clipPath id="${clipId}">
-          <rect width="64" height="64" rx="16" />
-        </clipPath>
-        <radialGradient id="${auraId}" cx="50%" cy="24%" r="48%">
-          <stop offset="0%" stop-color="#FCD34D" stop-opacity="0.30" />
-          <stop offset="100%" stop-color="#FCD34D" stop-opacity="0" />
-        </radialGradient>
-      </defs>
       <rect width="64" height="64" rx="16" fill="#131313" />
-      <g clip-path="url(#${clipId})">
-        <circle cx="32" cy="15" r="24" fill="url(#${auraId})" />
-      </g>
       <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
       <ellipse
         cx="32"
@@ -78,16 +66,6 @@ function renderBrandMarkInner(variant: BrandIconVariant, idPrefix: string): stri
         transform="rotate(-11 32 14.5)"
         stroke="#FCD34D"
         stroke-width="3.4"
-      />
-      <ellipse
-        cx="32"
-        cy="14.5"
-        rx="12"
-        ry="3.4"
-        transform="rotate(-11 32 14.5)"
-        stroke="#FEF3C7"
-        stroke-width="1.1"
-        stroke-opacity="0.7"
       />
       <path
         d="M32 22.5C25.373 22.5 20 27.873 20 34.5C20 43.1 32 55 32 55C32 55 44 43.1 44 34.5C44 27.873 38.627 22.5 32 22.5Z"
