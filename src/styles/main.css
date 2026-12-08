@@ -267,19 +267,33 @@
   @media (min-width: 1024px) {
     .hero-float-card--left {
       position: absolute;
-      left: -3.5rem;
+      left: -2.5rem;
       top: auto;
-      bottom: 8%;
-      width: 14.25rem;
+      bottom: -1.25rem;
+      width: 13.25rem;
       z-index: 20;
     }
 
     .hero-float-card--right {
       position: absolute;
-      right: -2.75rem;
-      top: 7%;
-      width: 13.5rem;
+      right: -2.5rem;
+      top: 5%;
+      width: 13.25rem;
       z-index: 20;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .hero-float-card--left {
+      left: -5.25rem;
+      bottom: -1.25rem;
+      width: 13.75rem;
+    }
+
+    .hero-float-card--right {
+      right: -3.5rem;
+      top: 5.5%;
+      width: 13.75rem;
     }
   }
 

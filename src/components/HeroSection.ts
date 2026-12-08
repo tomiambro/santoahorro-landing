@@ -18,7 +18,7 @@ export function renderHeroSection(): string {
                   Todos los descuentos de tu barrio, listos para hoy
                 </h1>
 
-                <p class="max-w-[35rem] text-base sm:text-lg text-white/90 tracking-[-0.02em] leading-relaxed m-0">
+                <p class="max-w-[33rem] text-base sm:text-lg text-white/90 tracking-[-0.02em] leading-relaxed m-0">
                   Abrís la app y ves primero los mejores porcentajes vigentes hoy en supermercados,
                   verdulerías, carnicerías, panaderías y farmacias según tus billeteras y bancos
                   (MODO, Cuenta DNI, Mercado Pago, efectivo y más).
