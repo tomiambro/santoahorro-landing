@@ -10,7 +10,7 @@ export function renderImpactsSection(): string {
             </div>
 
             <p class="m-0 max-w-[26rem] text-[var(--nx-text-secondary)]">
-              Las promociones cambian según el día, el banco y el comercio. santoahorro.ar ordena
+              Las promociones cambian según el día, el banco y el comercio. Santoahorro ordena
               todo para que sepas exactamente cuánto ahorrás antes de pagar.
             </p>
           </div>
@@ -66,11 +66,8 @@ export function renderImpactsSection(): string {
               </div>
 
               <div class="flex flex-col gap-2">
-                <div class="text-5xl sm:text-6xl font-medium tracking-[-0.04em] text-white">
-                  0 <span class="text-2xl text-[var(--nx-grey-200)] font-normal">tarjetas</span>
-                </div>
-                <p class="m-0 text-sm text-[var(--nx-grey-200)]">
-                  claves o cuentas bancarias que tenés que conectar para usar el mapa
+                <p class="m-0 text-lg sm:text-xl font-medium tracking-[-0.02em] text-white leading-snug">
+                  Basta de enterarte en la caja que el descuento ya no está disponible.
                 </p>
               </div>
             </div>

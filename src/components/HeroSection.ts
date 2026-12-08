@@ -19,7 +19,7 @@ export function renderHeroSection(): string {
                 </h1>
 
                 <p class="max-w-[35rem] text-base sm:text-lg text-white/90 tracking-[-0.02em] leading-relaxed m-0">
-                  Mirá al instante las mejores promos vigentes hoy en supermercados, verdulerías,
+                  Conocé al instante las mejores promos vigentes en supermercados, verdulerías,
                   carnicerías y almacenes según tus billeteras y bancos (MODO, Cuenta DNI,
                   Mercado Pago, efectivo y más).
                 </p>
@@ -152,7 +152,7 @@ export function renderHeroSection(): string {
                 <div class="grid grid-cols-2 gap-3 w-full max-w-[23rem] lg:contents" aria-hidden="true">
                   <div class="hero-float-card hero-float-card--right mockup-static p-3.5">
                     <div class="flex items-center justify-between gap-2">
-                      <span class="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#505050]">Comunidad</span>
+                      <span class="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#505050]">Vecinos</span>
                       <span class="shrink-0 whitespace-nowrap rounded-full bg-[#a0f4d8] px-2 py-0.5 text-[10px] font-semibold text-[#131313]">96% OK</span>
                     </div>
                     <p class="mt-1.5 mb-0 text-xs font-semibold text-[#131313] leading-snug">

@@ -12,7 +12,7 @@ const steps: StepSpec[] = [
     badge: "Paso 1",
     title: "Elegí tus medios de pago",
     description:
-      "Marcá en dos toques qué billeteras, bancos o efectivo usás (MODO, Cuenta DNI, Mercado Pago, débito o crédito).",
+      "Marcá qué billeteras o bancos usás (MODO, Cuenta DNI, Mercado Pago, débito o crédito) o si usás efectivo.",
     visualHtml: `
       <span class="flex flex-col justify-center gap-2.5 rounded-xl bg-white p-4 border border-[var(--nx-border-primary)] shadow-sm h-full">
         <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--nx-text-secondary)]">Tus medios de pago</span>
@@ -53,7 +53,7 @@ const steps: StepSpec[] = [
     badge: "Paso 3",
     title: "Confirmá y compartí promos del barrio",
     description:
-      "Al pasar por caja validás si el descuento siguió activo con un toque o sumás un comercio nuevo en segundos.",
+      "Al pasar por caja validás si el descuento sigue activo o sumá un comercio nuevo en segundos.",
     visualHtml: `
       <span class="flex flex-col justify-center gap-2.5 rounded-xl bg-white p-4 border border-[var(--nx-border-primary)] shadow-sm h-full">
         <span class="text-xs font-medium text-[var(--nx-black)]">¿Está disponible este descuento?</span>
@@ -89,8 +89,8 @@ export function renderHowItWorksSection(): string {
           <div class="works_shell reveal" id="how-it-works-shell">
             <div class="works_panels">
               ${steps
-                .map(
-                  (item, index) => `
+      .map(
+        (item, index) => `
                 <button
                   type="button"
                   class="works_step ${index === 0 ? "is-active" : ""}"
@@ -114,8 +114,8 @@ export function renderHowItWorksSection(): string {
                   </span>
                 </button>
               `,
-                )
-                .join("")}
+      )
+      .join("")}
             </div>
           </div>
         </div>

@@ -7,8 +7,7 @@ export function renderFeaturesSection(): string {
             <span class="tag-item tag-item--light">Funciones</span>
             <h2>Pensado para ahorrar<br />sin hacer cuentas</h2>
             <p class="m-0 max-w-[32rem] text-[var(--nx-text-secondary)]">
-              Todo lo necesario para saber dónde y cómo pagar hoy, en una interfaz rápida que
-              arranca en segundos sin pedirte cuenta.
+              Todo lo necesario para saber dónde y cómo pagar hoy.
             </p>
           </div>
 
@@ -74,7 +73,7 @@ export function renderFeaturesSection(): string {
                     Mapa &ldquo;Activos hoy&rdquo;
                   </h3>
                   <p class="m-0 text-[var(--nx-text-secondary)] leading-relaxed">
-                    Abrís la app y ves directamente los locales con promos vigentes hoy para tus
+                    Abrís la app y ves directamente los locales con promos vigentes para tus
                     billeteras y bancos guardados. Cada pin muestra el mejor porcentaje para tus medios de pago
                     y cuántas promos extra tiene ese comercio.
                   </p>
@@ -86,16 +85,15 @@ export function renderFeaturesSection(): string {
             <article class="features_card flex flex-col justify-between gap-6 reveal">
               <div class="feature_visual mockup-static flex flex-col gap-3 min-w-0 w-full" aria-hidden="true">
                 <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-medium text-[var(--nx-text-secondary)]">
-                  <span class="inline-flex items-center gap-1.5 text-[#066e4b]">
-                    <span class="h-1.5 w-1.5 rounded-full bg-[#0a9268]"></span>
-                    Oficial / Banco
+                  <span class="inline-flex items-center gap-1.5">
+                    Oficial
                   </span>
                   <span aria-hidden="true">·</span>
-                  <span>Comunidad</span>
+                  <span>Vecinos</span>
                   <span aria-hidden="true">·</span>
                   <span class="inline-flex items-center gap-1.5 font-semibold text-[var(--nx-black)]">
                     <span class="h-1.5 w-1.5 rounded-full bg-[var(--nx-hero-green-bright)]"></span>
-                    Verificado / Comercio
+                    Comercio
                   </span>
                 </div>
 
@@ -109,7 +107,7 @@ export function renderFeaturesSection(): string {
                     </span>
                   </div>
                   <p class="mt-1 mb-3 text-xs text-[var(--nx-text-secondary)]">
-                    15% en Efectivo todos los días · Validación comunitaria
+                    15% en Efectivo todos los días · Validación vecinal
                   </p>
                   <div class="flex flex-col gap-1.5">
                     <div class="h-2 w-full overflow-hidden rounded-full bg-[var(--nx-grey-100)]">
@@ -131,7 +129,7 @@ export function renderFeaturesSection(): string {
                   </svg>
                 </span>
                 <h3 class="text-2xl font-medium tracking-[-0.03em] text-[var(--nx-black)]">
-                  Validado por la comunidad
+                  Validado por los vecinos
                 </h3>
                 <p class="m-0 text-sm sm:text-base text-[var(--nx-text-secondary)] leading-relaxed">
                   Estilo Waze para descuentos del barrio: cualquier comprador puede sumar un cartel
@@ -239,9 +237,8 @@ export function renderFeaturesSection(): string {
                     Privacidad primero, sin cuentas obligatorias
                   </h3>
                   <p class="m-0 text-[var(--nx-text-secondary)] leading-relaxed">
-                    Podés navegar todo el mapa sin registrarte. Cuando elegís tus medios de pago con
-                    Google, los guardamos únicamente como preferencias visuales—nunca vinculamos
-                    bancos ni datos financieros reales.
+                    Usa santoahorro sin registrarte. Cuando elegís tus medios de pago, los guardamos únicamente como preferencias visuales: nunca vinculamos
+                    tus bancos ni tus datos financieros.
                   </p>
                 </div>
               </div>

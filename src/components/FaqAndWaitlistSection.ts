@@ -7,7 +7,7 @@ interface FaqItem {
 const faqs: FaqItem[] = [
   {
     id: "faq-gratis",
-    question: "¿Es gratis usar santoahorro.ar?",
+    question: "¿Es gratis usar santoahorro?",
     answer:
       "Sí, 100% gratis para compradores y también para comercios de cercanía que quieran verificar su local y mantener sus descuentos actualizados.",
   },
@@ -27,7 +27,7 @@ const faqs: FaqItem[] = [
     id: "faq-vigencia",
     question: "¿Cómo sé si un descuento sigue vigente?",
     answer:
-      "Combinamos promociones oficiales de bancos, billeteras y cadenas con la validación en tiempo real de la comunidad (“¿Está disponible este descuento?”). Si una promo acumula reportes negativos, se oculta automáticamente.",
+      "Combinamos promociones oficiales de bancos, billeteras y cadenas con la validación en tiempo real de los vecinos (“¿Está disponible este descuento?”). Si una promo acumula reportes negativos, se oculta automáticamente.",
   },
 ];
 
@@ -60,8 +60,8 @@ export function renderFaqSection(): string {
 
             <div class="flex flex-col gap-4 reveal" id="faq-accordion">
               ${faqs
-                .map(
-                  (item, index) => `
+      .map(
+        (item, index) => `
                 <div class="faq_item">
                   <button
                     type="button"
@@ -88,8 +88,8 @@ export function renderFaqSection(): string {
                   </div>
                 </div>
               `,
-                )
-                .join("")}
+      )
+      .join("")}
             </div>
           </div>
         </div>
