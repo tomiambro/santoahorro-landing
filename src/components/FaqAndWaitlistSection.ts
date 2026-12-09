@@ -122,23 +122,33 @@ export function renderWaitlistSection(): string {
                   <label for="waitlist-zone" class="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--nx-black)]">
                     Barrio o partido (AMBA)
                   </label>
-                  <select
-                    id="waitlist-zone"
-                    name="zone"
-                    required
-                    class="min-h-[44px] w-full rounded-xl bg-white px-3.5 py-2.5 text-sm text-[var(--nx-black)] border border-[var(--nx-border-primary)] outline-none focus:border-[var(--nx-black)]"
-                  >
-                    <option value="" disabled selected>Elegí tu barrio o partido</option>
-                    ${AMBA_ZONE_GROUPS.map(
-                      (group) => /*html*/ `
-                      <optgroup label="${group.label}">
-                        ${group.zones
-                          .map((zone) => /*html*/ `<option value="${zone}">${zone}</option>`)
-                          .join("")}
-                      </optgroup>
-                    `,
-                    ).join("")}
-                  </select>
+                  <div class="relative">
+                    <select
+                      id="waitlist-zone"
+                      name="zone"
+                      required
+                      class="min-h-[44px] w-full appearance-none rounded-xl bg-white pl-3.5 pr-10 py-2.5 text-sm text-[var(--nx-black)] border border-[var(--nx-border-primary)] outline-none focus:border-[var(--nx-black)] cursor-pointer"
+                    >
+                      <option value="" disabled selected>Elegí tu barrio o partido</option>
+                      ${AMBA_ZONE_GROUPS.map(
+                        (group) => /*html*/ `
+                        <optgroup label="${group.label}">
+                          ${group.zones
+                            .map((zone) => /*html*/ `<option value="${zone}">${zone}</option>`)
+                            .join("")}
+                        </optgroup>
+                      `,
+                      ).join("")}
+                    </select>
+                    <span
+                      class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-[var(--nx-text-secondary)]"
+                      aria-hidden="true"
+                    >
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
+                    </span>
+                  </div>
                 </div>
 
                 <div class="flex flex-col gap-1.5">
