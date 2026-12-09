@@ -105,7 +105,7 @@ export function renderWaitlistSection(): string {
                 </p>
 
                 <div class="inline-flex items-center gap-2 rounded-full bg-[var(--nx-grey-100)] px-3.5 py-2 text-xs font-medium text-[var(--nx-black)] border border-[var(--nx-border-primary)]">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0a9268" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0a9268" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0">
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
                     <path d="m9 12 2 2 4-4" />
                   </svg>
@@ -158,7 +158,7 @@ export function renderWaitlistSection(): string {
                   </p>
                 </div>
 
-                <div id="waitlist-turnstile" hidden class="min-h-[65px] flex items-center"></div>
+                <div id="waitlist-turnstile" hidden class="w-full min-h-[65px] flex items-center"></div>
 
                 <button
                   id="waitlist-submit-btn"

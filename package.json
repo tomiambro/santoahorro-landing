@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "cf:dev": "wrangler pages dev dist --port 8788",
-    "cf:dev:local": "wrangler pages dev dist --port 8788 -c wrangler.local.toml",
+    "cf:dev:local": "wrangler pages dev dist --port 8788 --d1 WAITLIST_DB=00000000-0000-0000-0000-000000000000",
     "db:migrate:local": "wrangler d1 migrations apply santoahorro-waitlist --local -c wrangler.local.toml -y"
   },
   "devDependencies": {

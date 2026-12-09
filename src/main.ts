@@ -85,6 +85,7 @@ if (root) {
       options: {
         sitekey: string;
         theme?: "light" | "dark" | "auto";
+        size?: "normal" | "flexible" | "compact";
         callback?: (token: string) => void;
         "expired-callback"?: () => void;
         "error-callback"?: () => void;
@@ -190,9 +191,14 @@ if (root) {
         waitlistTurnstileEl.hidden = false;
         const api = await loadTurnstileScript();
         if (api && !turnstileWidgetId) {
+          const turnstileSize =
+            waitlistTurnstileEl.clientWidth > 0 && waitlistTurnstileEl.clientWidth < 300
+              ? "compact"
+              : "flexible";
           turnstileWidgetId = api.render(waitlistTurnstileEl, {
             sitekey: cfg.turnstile_site_key,
             theme: "light",
+            size: turnstileSize,
             callback: (token: string) => {
               turnstileToken = token;
             },
