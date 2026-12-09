@@ -2,8 +2,16 @@ name = "santoahorro-landing"
 compatibility_date = "2026-04-01"
 pages_build_output_dir = "dist"
 
-# Cloudflare D1 binding for waitlist capture will be enabled in PER-156:
+# Waitlist bindings (PER-156) are configured in Cloudflare Pages -> Settings -> Bindings
+# so CI deploys stay portable across environments without hardcoding database IDs:
+#   - D1 Database binding: WAITLIST_DB -> santoahorro-waitlist
+#   - KV Namespace binding (optional): WAITLIST_RATE_LIMIT
+#   - Environment variables: TURNSTILE_SITE_KEY, TURNSTILE_SECRET_KEY (secret)
+#
+# For local D1 development & migrations, use wrangler.local.toml (npm run db:migrate:local).
+# If you prefer managing the D1 binding in git, paste your real database_id below:
 # [[d1_databases]]
 # binding = "WAITLIST_DB"
 # database_name = "santoahorro-waitlist"
-# database_id = ""
+# database_id = "<YOUR_D1_DATABASE_ID>"
+# migrations_dir = "migrations"
