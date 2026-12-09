@@ -13,7 +13,7 @@ const steps: StepSpec[] = [
     title: "Elegí tus medios de pago",
     description:
       "Marcá qué billeteras o bancos usás (MODO, Cuenta DNI, Mercado Pago, débito o crédito) o si usás efectivo.",
-    visualHtml: `
+    visualHtml: /*html*/ `
       <span class="flex flex-col justify-center gap-2.5 rounded-xl bg-white p-4 border border-[var(--nx-border-primary)] shadow-sm h-full">
         <span class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--nx-text-secondary)]">Tus medios de pago</span>
         <span class="flex flex-wrap items-center gap-2 text-xs font-medium text-[var(--nx-black)]">
@@ -31,7 +31,7 @@ const steps: StepSpec[] = [
     title: "Mirá los mejores % de hoy",
     description:
       "La lista se filtra automáticamente al día de hoy y colorea cada local según tu mejor descuento disponible. Fijate en el mapa cómo llegar.",
-    visualHtml: `
+    visualHtml: /*html*/ `
       <span class="flex flex-col justify-center gap-2 rounded-xl bg-white p-4 border border-[var(--nx-border-primary)] shadow-sm h-full">
         <span class="flex items-center justify-between rounded-lg bg-[var(--nx-grey-100)] px-3 py-2 text-xs">
           <span class="font-medium text-[var(--nx-black)]">Vicente López · Almacén</span>
@@ -54,7 +54,7 @@ const steps: StepSpec[] = [
     title: "Confirmá y compartí promos del barrio",
     description:
       "Al pasar por caja validá si el descuento sigue activo o sumá un comercio nuevo en segundos. <span class='font-semibold'> Ahorramos entre todos. </span>",
-    visualHtml: `
+    visualHtml: /*html*/ `
       <span class="flex flex-col justify-center gap-2.5 rounded-xl bg-white p-4 border border-[var(--nx-border-primary)] shadow-sm h-full">
         <span class="text-xs font-medium text-[var(--nx-black)]">¿Está disponible este descuento?</span>
         <span class="flex flex-col gap-1.5">
@@ -73,7 +73,7 @@ const steps: StepSpec[] = [
 ];
 
 export function renderHowItWorksSection(): string {
-  return `
+  return /*html*/ `
     <section id="como-funciona" class="padding-section-medium">
       <div class="padding-global">
         <div class="container-large flex flex-col gap-12">
@@ -90,7 +90,7 @@ export function renderHowItWorksSection(): string {
             <div class="works_panels">
               ${steps
       .map(
-        (item, index) => `
+        (item, index) => /*html*/ `
                 <button
                   type="button"
                   class="works_step ${index === 0 ? "is-active" : ""}"

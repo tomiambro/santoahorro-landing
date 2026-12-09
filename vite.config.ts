@@ -36,7 +36,7 @@ function santoahorroSeoPrerenderPlugin(): Plugin {
         }
 
         return {
-          html: html.replace(mountTarget, `<div id="app">${renderLandingPage()}</div>`),
+          html: html.replace(mountTarget, /*html*/ `<div id="app">${renderLandingPage()}</div>`),
           tags: [jsonLdTag],
         };
       },

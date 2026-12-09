@@ -8,7 +8,7 @@ import { renderImpactsSection } from "./ImpactsSection";
 import { renderMerchantsSection } from "./MerchantsSection";
 
 export function renderLandingPage(): string {
-  return `
+  return /*html*/ `
     <div class="page-shell">
       <main>
         ${renderHeroSection()}

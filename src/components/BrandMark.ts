@@ -1,5 +1,5 @@
 export function renderBrandMarkSvg(className = "h-full w-full"): string {
-  return `
+  return /*html*/ `
     <svg viewBox="0 0 64 64" fill="none" class="${className}" aria-hidden="true">
       <rect width="64" height="64" rx="16" fill="#131313" />
       <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />

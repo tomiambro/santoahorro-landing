@@ -1,5 +1,5 @@
 export function renderMerchantsSection(): string {
-  return `
+  return /*html*/ `
     <section id="comercios" class="padding-section-small">
       <div class="padding-global">
         <div class="container-large">

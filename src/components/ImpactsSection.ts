@@ -1,5 +1,5 @@
 export function renderImpactsSection(): string {
-  return `
+  return /*html*/`
     <section id="impacto" class="padding-section-medium">
       <div class="padding-global">
         <div class="container-large flex flex-col gap-12">

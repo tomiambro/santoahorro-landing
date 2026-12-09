@@ -1,5 +1,5 @@
 export function renderFeaturesSection(): string {
-  return `
+  return /*html*/ `
     <section id="funciones" class="padding-section-medium">
       <div class="padding-global">
         <div class="container-large flex flex-col gap-12">

@@ -10,7 +10,7 @@ const ecosystemItems = [
 ];
 
 export function renderEcosystemStrip(): string {
-  return `
+  return /*html*/ `
     <section class="section_loop" aria-label="Medios de pago compatibles">
       <div class="padding-global">
         <div class="container-large">
@@ -22,7 +22,7 @@ export function renderEcosystemStrip(): string {
             <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
               ${ecosystemItems
                 .map(
-                  (name) => `
+                  (name) => /*html*/ `
                 <span class="inline-flex items-center gap-1.5 text-sm font-semibold tracking-[-0.02em] text-[var(--nx-grey-300)]">
                   <span class="h-1.5 w-1.5 rounded-full bg-[var(--nx-grey-200)]" aria-hidden="true"></span>
                   <span>${name}</span>

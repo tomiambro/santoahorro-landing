@@ -44,7 +44,7 @@ const previewZones = [
 ];
 
 export function renderFaqSection(): string {
-  return `
+  return /*html*/ `
     <section id="faq" class="padding-section-medium">
       <div class="padding-global">
         <div class="container-large">
@@ -61,7 +61,7 @@ export function renderFaqSection(): string {
             <div class="flex flex-col gap-4 reveal" id="faq-accordion">
               ${faqs
       .map(
-        (item, index) => `
+        (item, index) => /*html*/ `
                 <div class="faq_item">
                   <button
                     type="button"
@@ -99,7 +99,7 @@ export function renderFaqSection(): string {
 }
 
 export function renderWaitlistSection(): string {
-  return `
+  return /*html*/ `
     <section id="lista-espera" class="padding-section-medium">
       <div class="padding-global">
         <div class="container-medium">
@@ -169,7 +169,7 @@ export function renderWaitlistSection(): string {
                     name="zone"
                     class="min-h-[44px] w-full rounded-xl bg-white px-3.5 py-2.5 text-sm text-[var(--nx-black)] border border-[var(--nx-border-primary)] outline-none focus:border-[var(--nx-black)]"
                   >
-                    ${previewZones.map((zone) => `<option value="${zone}">${zone}</option>`).join("")}
+                    ${previewZones.map((zone) => /*html*/ `<option value="${zone}">${zone}</option>`).join("")}
                   </select>
                 </div>
 

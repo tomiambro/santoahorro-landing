@@ -1,7 +1,7 @@
 import { renderBrandMarkSvg } from "./BrandMark";
 
 export function renderFooter(): string {
-  return `
+  return /*html*/ `
     <footer class="footer padding-section-medium mt-4">
       <div class="padding-global">
         <div class="container-large flex flex-col gap-16">

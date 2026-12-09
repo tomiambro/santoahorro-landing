@@ -1,7 +1,7 @@
 import { renderNavbar } from "./Navbar";
 
 export function renderHeroSection(): string {
-  return `
+  return /*html*/ `
     <section class="section_hero">
       ${renderNavbar()}
 

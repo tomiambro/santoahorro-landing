@@ -1,7 +1,7 @@
 import { renderBrandMarkSvg } from "./BrandMark";
 
 export function renderNavbar(): string {
-  return `
+  return /*html*/ `
     <header class="navbar">
       <div class="padding-global">
         <div class="container-large">
