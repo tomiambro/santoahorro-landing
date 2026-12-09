@@ -70,12 +70,11 @@ export function renderFeaturesSection(): string {
                     </svg>
                   </span>
                   <h3 class="text-2xl sm:text-3xl font-medium tracking-[-0.03em] text-[var(--nx-black)]">
-                    Mapa &ldquo;Activos hoy&rdquo;
+                    Activo hoy
                   </h3>
                   <p class="m-0 text-[var(--nx-text-secondary)] leading-relaxed">
-                    Abrís la app y ves directamente los locales con promos vigentes para tus
-                    billeteras y bancos guardados. Cada pin muestra el mejor porcentaje para tus medios de pago
-                    y cuántas promos extra tiene ese comercio.
+                    Abrí la app y mirá los locales con promos vigentes para tus
+                    billeteras y bancos guardados. Ordenados por porcentaje, la lista muestra el mejor descuento con tus medios de pago.
                   </p>
                 </div>
               </div>
@@ -148,25 +147,37 @@ export function renderFeaturesSection(): string {
                       Mi lista · 4 ítems
                     </span>
                     <span class="text-[11px] text-[var(--nx-text-secondary)]">
-                      Sin cuenta · En tu celu
+                      Etiquetado automático
                     </span>
                   </div>
                   <ul class="m-0 p-0 list-none flex flex-col gap-2 text-xs sm:text-sm">
-                    <li class="flex items-center gap-2.5 text-[var(--nx-grey-300)] line-through">
-                      <span class="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[var(--nx-accent-mint)] text-[10px] text-[#066e4b] no-underline font-bold shrink-0">✓</span>
-                      <span>Tomates perita (verdulería)</span>
+                    <li class="flex items-center justify-between gap-2 text-[var(--nx-grey-300)] line-through">
+                      <span class="flex items-center gap-2 min-w-0">
+                        <span class="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[var(--nx-accent-mint)] text-[10px] text-[#066e4b] no-underline font-bold shrink-0">✓</span>
+                        <span class="truncate">Tomates perita</span>
+                      </span>
+                      <span class="shrink-0 rounded-full bg-[var(--nx-grey-100)] px-2 py-0.5 text-[10px] font-medium text-[var(--nx-text-secondary)] no-underline">Verduras</span>
                     </li>
-                    <li class="flex items-center gap-2.5 text-[var(--nx-black)]">
-                      <span class="inline-flex h-4 w-4 items-center justify-center shrink-0"><span class="h-1.5 w-1.5 rounded-full bg-[#cbd5e1]"></span></span>
-                      <span>Leche descremada x4</span>
+                    <li class="flex items-center justify-between gap-2 text-[var(--nx-black)]">
+                      <span class="flex items-center gap-2 min-w-0">
+                        <span class="inline-flex h-4 w-4 items-center justify-center shrink-0"><span class="h-1.5 w-1.5 rounded-full bg-[#cbd5e1]"></span></span>
+                        <span class="truncate">Leche descremada x4</span>
+                      </span>
+                      <span class="shrink-0 rounded-full bg-[#e8f8ee] px-2 py-0.5 text-[10px] font-medium text-[#14532d]">Lácteos</span>
                     </li>
-                    <li class="flex items-center gap-2.5 text-[var(--nx-black)]">
-                      <span class="inline-flex h-4 w-4 items-center justify-center shrink-0"><span class="h-1.5 w-1.5 rounded-full bg-[#cbd5e1]"></span></span>
-                      <span>Asado / vacío (carnicería)</span>
+                    <li class="flex items-center justify-between gap-2 text-[var(--nx-black)]">
+                      <span class="flex items-center gap-2 min-w-0">
+                        <span class="inline-flex h-4 w-4 items-center justify-center shrink-0"><span class="h-1.5 w-1.5 rounded-full bg-[#cbd5e1]"></span></span>
+                        <span class="truncate">Asado / vacío</span>
+                      </span>
+                      <span class="shrink-0 rounded-full bg-[#a0f4d8]/60 px-2 py-0.5 text-[10px] font-medium text-[#066e4b]">Carnes</span>
                     </li>
-                    <li class="flex items-center gap-2.5 text-[var(--nx-black)]">
-                      <span class="inline-flex h-4 w-4 items-center justify-center shrink-0"><span class="h-1.5 w-1.5 rounded-full bg-[#cbd5e1]"></span></span>
-                      <span>Pan lactal integral</span>
+                    <li class="flex items-center justify-between gap-2 text-[var(--nx-black)]">
+                      <span class="flex items-center gap-2 min-w-0">
+                        <span class="inline-flex h-4 w-4 items-center justify-center shrink-0"><span class="h-1.5 w-1.5 rounded-full bg-[#cbd5e1]"></span></span>
+                        <span class="truncate">Ibuprofeno 400</span>
+                      </span>
+                      <span class="shrink-0 rounded-full bg-[var(--nx-grey-100)] px-2 py-0.5 text-[10px] font-medium text-[var(--nx-black)]">Farmacia</span>
                     </li>
                   </ul>
                 </div>
@@ -180,11 +191,11 @@ export function renderFeaturesSection(): string {
                   </svg>
                 </span>
                 <h3 class="text-2xl font-medium tracking-[-0.03em] text-[var(--nx-black)]">
-                  Lista de compras minimalista
+                  Lista de compras inteligente
                 </h3>
                 <p class="m-0 text-sm sm:text-base text-[var(--nx-text-secondary)] leading-relaxed">
-                  Un bloc rápido para anotar lo que te falta antes de salir, listo aunque estés sin
-                  señal en la góndola. Si iniciás sesión con Google, se sincroniza entre dispositivos.
+                  Anotá lo que te falta aunque estés sin señal: clasificamos cada ítem por rubro
+                  automáticamente (carnes, verduras, lácteos, farmacia y más) para mostrarte dónde comprarlo con el mejor descuento.
                 </p>
               </div>
             </article>

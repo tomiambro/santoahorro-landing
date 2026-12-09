@@ -6,13 +6,12 @@ export function renderMerchantsSection(): string {
           <div class="merchants_banner reveal">
             <div class="grid grid-cols-1 gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-center">
               <div class="flex flex-col items-start gap-5 min-w-0">
-                <span class="tag-item">Para comercios · 100% gratis</span>
+                <span class="tag-item">Para comercios · Próximamente</span>
                 <h2 class="text-white text-2xl sm:text-4xl lg:text-5xl leading-tight">
                   ¿Tenés un comercio en el barrio?
                 </h2>
                 <p class="m-0 max-w-[36rem] text-sm sm:text-base text-[var(--nx-grey-200)] leading-relaxed">
-                  Almacenes, verdulerías, carnicerías, autoservicios y dietéticas de CABA,
-                  San Martín y Vicente López pueden publicar sus promos en efectivo, transferencia o
+                  Almacenes, verdulerías, carnicerías, autoservicios y dietéticas de AMBA pueden publicar sus promos en efectivo, transferencia o
                   billeteras digitales y obtener el sello <strong class="text-white font-medium">Verificado / Comercio</strong> sin abonos ni comisiones.
                 </p>
 

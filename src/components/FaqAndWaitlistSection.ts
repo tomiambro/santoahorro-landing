@@ -21,7 +21,7 @@ export const faqs: FaqItem[] = [
     id: "faq-zonas",
     question: "¿En qué zonas funciona al inicio?",
     answer:
-      "Lanzamos primero en los 48 barrios de CABA, más San Martín y Vicente López, cubriendo supermercados, almacenes, verdulerías, carnicerías, dietéticas y farmacias. Luego iremos sumando el resto de AMBA y el país.",
+      "Lanzamos primero en AMBA, cubriendo supermercados, almacenes, verdulerías, carnicerías, dietéticas y farmacias.",
   },
   {
     id: "faq-vigencia",
@@ -115,8 +115,7 @@ export function renderWaitlistSection(): string {
                   Sumate a la lista de espera
                 </h2>
                 <p class="m-0 text-sm sm:text-base text-[var(--nx-text-secondary)] leading-relaxed">
-                  Vamos a avisar por orden de barrio cuando abramos la beta en CABA, San Martín y Vicente
-                  López, tanto para compradores como para comercios locales.
+                  Vamos a avisar cuando abramos la beta en AMBA, empezando por compradores y luego comercios locales.
                 </p>
 
                 <div class="inline-flex rounded-full bg-[var(--nx-grey-100)] p-1 border border-[var(--nx-border-primary)]" role="tablist" aria-label="Tipo de registro">
@@ -149,7 +148,7 @@ export function renderWaitlistSection(): string {
               >
                 <div class="flex flex-col gap-1.5">
                   <label for="waitlist-email" class="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--nx-black)]">
-                    Tu email
+                    Tu email (opcional)
                   </label>
                   <input
                     id="waitlist-email"
@@ -188,7 +187,7 @@ export function renderWaitlistSection(): string {
                 </div>
 
                 <button type="submit" class="button-icon button-icon--dark w-full mt-1">
-                  <span>Reservar mi lugar</span>
+                  <span>Me interesa</span>
                   <span class="button-icon_circle" aria-hidden="true">
                     <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
                       <path
