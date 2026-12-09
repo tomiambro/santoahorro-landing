@@ -70,12 +70,11 @@ export function renderFeaturesSection(): string {
                     </svg>
                   </span>
                   <h3 class="text-2xl sm:text-3xl font-medium tracking-[-0.03em] text-[var(--nx-black)]">
-                    Mapa &ldquo;Activos hoy&rdquo;
+                    Activo hoy
                   </h3>
                   <p class="m-0 text-[var(--nx-text-secondary)] leading-relaxed">
-                    Abrís la app y ves directamente los locales con promos vigentes para tus
-                    billeteras y bancos guardados. Cada pin muestra el mejor porcentaje para tus medios de pago
-                    y cuántas promos extra tiene ese comercio.
+                    Abrí la app y mirá los locales con promos vigentes para tus
+                    billeteras y bancos guardados. Ordenados por porcentaje, la lista muestra el mejor descuento con tus medios de pago.
                   </p>
                 </div>
               </div>
@@ -196,8 +195,7 @@ export function renderFeaturesSection(): string {
                 </h3>
                 <p class="m-0 text-sm sm:text-base text-[var(--nx-text-secondary)] leading-relaxed">
                   Anotá lo que te falta aunque estés sin señal: clasificamos cada ítem por rubro
-                  automáticamente (carnes, verduras, lácteos, farmacia y más) para destacarte en
-                  Hoy dónde comprarlo mejor. Sin cuenta, y con sync opcional con Google.
+                  automáticamente (carnes, verduras, lácteos, farmacia y más) para mostrarte dónde comprarlo con el mejor descuento.
                 </p>
               </div>
             </article>

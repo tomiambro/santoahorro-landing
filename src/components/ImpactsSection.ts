@@ -16,28 +16,6 @@ export function renderImpactsSection(): string {
           </div>
 
           <div class="impacts_grid">
-            <!-- Column 1: Pill Card + Stat Card -->
-            <div class="flex flex-col gap-6">
-              <div class="impact_card flex flex-wrap items-center justify-between gap-3 reveal">
-                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-[var(--nx-black)]">
-                  <span class="inline-flex items-center gap-1.5">
-                    <span class="h-1.5 w-1.5 rounded-full bg-[var(--nx-hero-green-mid)]"></span>
-                    CABA
-                  </span>
-                  <span class="inline-flex items-center gap-1.5">
-                    <span class="h-1.5 w-1.5 rounded-full bg-[var(--nx-hero-green-mid)]"></span>
-                    San Martín
-                  </span>
-                  <span class="inline-flex items-center gap-1.5">
-                    <span class="h-1.5 w-1.5 rounded-full bg-[var(--nx-hero-green-mid)]"></span>
-                    Vicente López
-                  </span>
-                </div>
-                <span class="text-xs uppercase tracking-[0.12em] font-medium text-[var(--nx-text-secondary)]">
-                  Zona de lanzamiento
-                </span>
-              </div>
-
               <div class="impact_card flex flex-1 flex-col justify-between gap-12 reveal">
                 <p class="m-0 text-base sm:text-lg font-medium tracking-[-0.02em] text-[var(--nx-text-primary)] leading-snug">
                   Combiná tus billeteras y promociones del día sin revisar seis apps antes de salir.
@@ -61,7 +39,7 @@ export function renderImpactsSection(): string {
                   No pierdas más descuentos por no acordarte qué banco o billetera toca hoy.
                 </p>
                 <span class="inline-flex w-fit rounded-full bg-white/10 px-3 py-1 text-xs uppercase tracking-[0.12em] text-[var(--nx-accent-mint)]">
-                  100% gratis · Privacidad primero
+                  100% gratis
                 </span>
               </div>
 

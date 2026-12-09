@@ -28,9 +28,9 @@ const steps: StepSpec[] = [
   {
     step: 2,
     badge: "Paso 2",
-    title: "Mirá los mejores % cerca tuyo hoy",
+    title: "Mirá los mejores % de hoy",
     description:
-      "El mapa se filtra automáticamente al día de hoy y colorea cada local según tu mejor descuento disponible.",
+      "La lista se filtra automáticamente al día de hoy y colorea cada local según tu mejor descuento disponible.",
     visualHtml: `
       <span class="flex flex-col justify-center gap-2 rounded-xl bg-white p-4 border border-[var(--nx-border-primary)] shadow-sm h-full">
         <span class="flex items-center justify-between rounded-lg bg-[var(--nx-grey-100)] px-3 py-2 text-xs">
