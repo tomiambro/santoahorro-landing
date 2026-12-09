@@ -78,51 +78,225 @@ if (root) {
     });
   }
 
-  // 4. Waitlist role switching + "Soy comercio" pre-selection
-  const waitlistPanel = root.querySelector<HTMLElement>("#waitlist-panel");
-  const roleTabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-role-tab]"));
-  const shopField = root.querySelector<HTMLElement>("#waitlist-shop-field");
+  // 4. Unified privacy-first waitlist form (/api/waitlist + Cloudflare Turnstile)
+  interface TurnstileApi {
+    render: (
+      container: HTMLElement,
+      options: {
+        sitekey: string;
+        theme?: "light" | "dark" | "auto";
+        callback?: (token: string) => void;
+        "expired-callback"?: () => void;
+        "error-callback"?: () => void;
+      },
+    ) => string;
+    reset: (widgetId?: string) => void;
+  }
 
-  const selectWaitlistRole = (role: "comprador" | "vendedor") => {
-    if (!waitlistPanel) return;
-    waitlistPanel.dataset.activeRole = role;
-    for (const tab of roleTabs) {
-      const active = tab.dataset.roleTab === role;
-      tab.setAttribute("aria-selected", String(active));
-      tab.classList.toggle("bg-[var(--nx-black)]", active);
-      tab.classList.toggle("text-white", active);
-      tab.classList.toggle("bg-transparent", !active);
-      tab.classList.toggle("text-[var(--nx-text-secondary)]", !active);
-    }
-    if (shopField) {
-      shopField.hidden = role !== "vendedor";
+  interface WindowWithTurnstile extends Window {
+    turnstile?: TurnstileApi;
+  }
+
+  interface WaitlistConfigResponse {
+    ok?: boolean;
+    turnstile_enabled?: boolean;
+    turnstile_site_key?: string | null;
+  }
+
+  interface WaitlistSubmitResponse {
+    ok?: boolean;
+    mode?: "notify" | "anonymous_interest";
+    already_registered?: boolean;
+    error?: string;
+  }
+
+  const waitlistForm = root.querySelector<HTMLFormElement>("#waitlist-form");
+  const waitlistZoneEl = root.querySelector("#waitlist-zone");
+  const waitlistEmail = root.querySelector<HTMLInputElement>("#waitlist-email");
+  const waitlistTurnstileEl = root.querySelector<HTMLElement>("#waitlist-turnstile");
+  const waitlistSubmitBtn = root.querySelector<HTMLButtonElement>("#waitlist-submit-btn");
+  const waitlistSubmitLabel = root.querySelector<HTMLElement>("#waitlist-submit-label");
+  const waitlistStatus = root.querySelector<HTMLElement>("#waitlist-status");
+
+  const CLIENT_EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  let turnstileEnabled = false;
+  let turnstileToken = "";
+  let turnstileWidgetId: string | undefined;
+
+  const setWaitlistStatus = (message: string, variant: "success" | "error" | "info") => {
+    if (!waitlistStatus) return;
+    waitlistStatus.textContent = message;
+    waitlistStatus.hidden = false;
+    waitlistStatus.classList.remove(
+      "border-[#0a9268]",
+      "text-[#066e4b]",
+      "bg-[#eefcf6]",
+      "border-[#dc2626]",
+      "text-[#991b1b]",
+      "bg-[#fef2f2]",
+      "border-[var(--nx-border-primary)]",
+      "text-[var(--nx-black)]",
+      "bg-white",
+    );
+    if (variant === "success") {
+      waitlistStatus.classList.add("border-[#0a9268]", "text-[#066e4b]", "bg-[#eefcf6]");
+    } else if (variant === "error") {
+      waitlistStatus.classList.add("border-[#dc2626]", "text-[#991b1b]", "bg-[#fef2f2]");
+    } else {
+      waitlistStatus.classList.add(
+        "border-[var(--nx-border-primary)]",
+        "text-[var(--nx-black)]",
+        "bg-white",
+      );
     }
   };
 
-  for (const tab of roleTabs) {
-    tab.addEventListener("click", () => {
-      const role = tab.dataset.roleTab === "vendedor" ? "vendedor" : "comprador";
-      selectWaitlistRole(role);
+  const loadTurnstileScript = (): Promise<TurnstileApi | null> => {
+    const win = window as WindowWithTurnstile;
+    if (win.turnstile) {
+      return Promise.resolve(win.turnstile);
+    }
+    return new Promise((resolve) => {
+      const existing = document.querySelector<HTMLScriptElement>(
+        'script[data-turnstile-script="true"]',
+      );
+      if (existing) {
+        existing.addEventListener("load", () => resolve(win.turnstile ?? null), { once: true });
+        existing.addEventListener("error", () => resolve(null), { once: true });
+        return;
+      }
+      const script = document.createElement("script");
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      script.async = true;
+      script.defer = true;
+      script.dataset.turnstileScript = "true";
+      script.addEventListener("load", () => resolve(win.turnstile ?? null), { once: true });
+      script.addEventListener("error", () => resolve(null), { once: true });
+      document.head.appendChild(script);
     });
-  }
+  };
 
-  const merchantCta = root.querySelector<HTMLAnchorElement>("#cta-soy-comercio");
-  merchantCta?.addEventListener("click", () => {
-    selectWaitlistRole("vendedor");
-    const shopInput = root.querySelector<HTMLInputElement>("#waitlist-shop-name");
-    window.setTimeout(() => {
-      shopInput?.focus({ preventScroll: true });
-    }, 250);
-  });
+  const initWaitlistConfig = async () => {
+    if (!waitlistForm || window.location.protocol === "file:") return;
+    try {
+      const res = await fetch("/api/waitlist", {
+        method: "GET",
+        headers: { Accept: "application/json" },
+      });
+      if (!res.ok) return;
+      const cfg = (await res.json()) as WaitlistConfigResponse;
+      if (cfg.turnstile_enabled && cfg.turnstile_site_key && waitlistTurnstileEl) {
+        turnstileEnabled = true;
+        waitlistTurnstileEl.hidden = false;
+        const api = await loadTurnstileScript();
+        if (api && !turnstileWidgetId) {
+          turnstileWidgetId = api.render(waitlistTurnstileEl, {
+            sitekey: cfg.turnstile_site_key,
+            theme: "light",
+            callback: (token: string) => {
+              turnstileToken = token;
+            },
+            "expired-callback": () => {
+              turnstileToken = "";
+            },
+            "error-callback": () => {
+              turnstileToken = "";
+            },
+          });
+        }
+      }
+    } catch {
+      // Non-blocking: static previews without Pages Functions keep working cleanly.
+    }
+  };
 
-  const waitlistForm = root.querySelector<HTMLFormElement>("#waitlist-preview-form");
-  const waitlistStatus = root.querySelector<HTMLElement>("#waitlist-preview-status");
-  waitlistForm?.addEventListener("submit", (event) => {
+  void initWaitlistConfig();
+
+  waitlistForm?.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (!waitlistStatus) return;
-    const activeRole = waitlistPanel?.dataset.activeRole === "vendedor" ? "comercio" : "comprador";
-    waitlistStatus.textContent = `Registro de vista previa (${activeRole}): estamos habilitando el almacenamiento de la lista de espera en la próxima etapa.`;
-    waitlistStatus.hidden = false;
+    if (!waitlistSubmitBtn || !waitlistSubmitLabel) return;
+
+    const zone = waitlistZoneEl instanceof HTMLSelectElement ? waitlistZoneEl.value.trim() : "";
+    if (!zone) {
+      setWaitlistStatus("Elegí tu barrio o partido para continuar.", "error");
+      if (waitlistZoneEl instanceof HTMLSelectElement) {
+        waitlistZoneEl.focus();
+      }
+      return;
+    }
+
+    const email = waitlistEmail?.value.trim() ?? "";
+    if (email.length > 0 && !CLIENT_EMAIL_REGEX.test(email)) {
+      setWaitlistStatus(
+        "Revisá el formato de tu email o dejalo vacío para participar sin dar datos personales.",
+        "error",
+      );
+      waitlistEmail?.focus();
+      return;
+    }
+
+    if (turnstileEnabled && !turnstileToken) {
+      setWaitlistStatus("Completá la verificación anti-spam antes de enviar.", "error");
+      return;
+    }
+
+    const utmSource = new URLSearchParams(window.location.search).get("utm_source") ?? undefined;
+    waitlistSubmitBtn.disabled = true;
+    waitlistSubmitLabel.textContent = "Enviando...";
+
+    try {
+      const res = await fetch("/api/waitlist", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          zone,
+          email: email || undefined,
+          turnstile_token: turnstileToken || undefined,
+          utm_source: utmSource,
+        }),
+      });
+
+      const data = (await res.json().catch(() => ({}))) as WaitlistSubmitResponse;
+      if (!res.ok || !data.ok) {
+        setWaitlistStatus(
+          data.error ?? "No pudimos registrar tu solicitud. Intentá nuevamente en unos minutos.",
+          "error",
+        );
+      } else if (data.mode === "notify") {
+        setWaitlistStatus(
+          data.already_registered
+            ? "¡Ya estabas anotado! Te avisamos apenas abramos en tu zona."
+            : "¡Listo! Te avisamos apenas abramos en tu zona.",
+          "success",
+        );
+        if (waitlistEmail) {
+          waitlistEmail.value = "";
+        }
+      } else {
+        setWaitlistStatus(
+          "¡Gracias! Sumamos tu interés en esa zona sin guardar ningún dato personal.",
+          "success",
+        );
+      }
+    } catch {
+      setWaitlistStatus(
+        "No pudimos conectarnos en este momento. Intentá nuevamente en unos minutos.",
+        "error",
+      );
+    } finally {
+      waitlistSubmitBtn.disabled = false;
+      waitlistSubmitLabel.textContent = "Me interesa";
+      if (turnstileEnabled) {
+        turnstileToken = "";
+        const win = window as WindowWithTurnstile;
+        if (win.turnstile && turnstileWidgetId) {
+          win.turnstile.reset(turnstileWidgetId);
+        }
+      }
+    }
   });
 
   // 5. Progressive reveal observer
