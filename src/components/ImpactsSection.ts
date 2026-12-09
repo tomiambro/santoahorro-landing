@@ -58,14 +58,7 @@ export function renderImpactsSection(): string {
                   reportes reales del barrio.
                 </p>
 
-                <div class="flex flex-col gap-1">
-                  <div class="text-5xl sm:text-6xl font-medium tracking-[-0.04em] text-[var(--nx-black)]">
-                    48<span class="text-[var(--nx-grey-300)]"> + 2</span>
-                  </div>
-                  <p class="m-0 text-sm text-[var(--nx-text-secondary)]">
-                    barrios de AMBA en la primera etapa
-                  </p>
-                </div>
+                
               </div>
 
               <div class="impact_card flex items-center gap-4 reveal">
