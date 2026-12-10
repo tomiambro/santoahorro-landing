@@ -3,13 +3,10 @@ export function renderImpactsSection(): string {
     <section id="impacto" class="padding-section-medium">
       <div class="padding-global">
         <div class="container-large flex flex-col gap-12">
-          <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between reveal">
-            <div class="flex flex-col items-start gap-4">
-              <span class="tag-item tag-item--light">El impacto</span>
-              <h2>Ahorro real<br />en cada compra</h2>
-            </div>
-
-            <p class="m-0 max-w-[26rem] text-[var(--nx-text-secondary)]">
+          <div class="flex flex-col items-center text-center gap-4 max-w-[44rem] mx-auto reveal">
+            <span class="tag-item tag-item--light">El impacto</span>
+            <h2>Ahorro real<br />en cada compra</h2>
+            <p class="m-0 max-w-[38rem] text-[var(--nx-text-secondary)]">
               Las promociones cambian según el día, el banco y el comercio. Santoahorro ordena
               todo para que sepas exactamente cuánto ahorrás antes de pagar.
             </p>
