@@ -28,7 +28,7 @@ export function renderNavbar(): string {
             </nav>
 
             <div class="flex items-center gap-2 shrink-0">
-              <a href="#lista-espera" class="button button--sm hidden sm:inline-flex">
+              <a href="#lista-espera" data-cta-location="navbar" class="button button--sm hidden sm:inline-flex">
                 <span>Sumarme</span>
               </a>
 
@@ -69,7 +69,7 @@ export function renderNavbar(): string {
                 Preguntas frecuentes
               </a>
               <div class="pt-2">
-                <a href="#lista-espera" class="mobile-nav-link button-icon button-icon--dark w-full">
+                <a href="#lista-espera" data-cta-location="navbar" class="mobile-nav-link button-icon button-icon--dark w-full">
                   <span>Sumarme a la lista</span>
                   <span class="button-icon_circle" aria-hidden="true">
                     <svg width="14" height="14" viewBox="0 0 16 16" fill="none">

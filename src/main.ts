@@ -1,4 +1,5 @@
 import "./styles/main.css";
+import { trackEvent } from "./analytics/ga";
 import { renderLandingPage } from "./components/LandingPage";
 
 const root = document.querySelector<HTMLDivElement>("#app");
@@ -42,8 +43,22 @@ if (root) {
       const panel = targetId ? root.querySelector<HTMLElement>(`#${targetId}`) : null;
       if (!panel) return;
       const isExpanded = trigger.getAttribute("aria-expanded") === "true";
-      trigger.setAttribute("aria-expanded", String(!isExpanded));
+      const nextExpanded = !isExpanded;
+      trigger.setAttribute("aria-expanded", String(nextExpanded));
       panel.hidden = isExpanded;
+      trackEvent("faq_toggle", {
+        faq_id: trigger.id.replace(/-btn$/, "") || targetId || "unknown",
+        expanded: nextExpanded,
+      });
+    });
+  }
+
+  for (const cta of root.querySelectorAll<HTMLElement>("[data-cta-location]")) {
+    cta.addEventListener("click", () => {
+      const location = cta.dataset.ctaLocation;
+      if (location) {
+        trackEvent("cta_click", { location });
+      }
     });
   }
 
@@ -241,6 +256,11 @@ if (root) {
           "error",
         );
       } else if (data.mode === "notify") {
+        trackEvent("waitlist_submit", {
+          mode: "notify",
+          zone,
+          already_registered: Boolean(data.already_registered),
+        });
         setWaitlistStatus(
           data.already_registered
             ? "¡Ya estabas anotado! Te avisamos apenas abramos en tu zona."
@@ -251,6 +271,10 @@ if (root) {
           waitlistEmail.value = "";
         }
       } else {
+        trackEvent("waitlist_submit", {
+          mode: "anonymous_interest",
+          zone,
+        });
         setWaitlistStatus(
           "¡Gracias! Sumamos tu interés en esa zona sin guardar ningún dato personal.",
           "success",
