@@ -23,7 +23,7 @@ export function renderImpactsSection(): string {
               </p>
 
               <div class="flex flex-col gap-1">
-                <div class="text-5xl sm:text-6xl font-medium tracking-[-0.04em] text-[var(--nx-black)]">
+                <div class="text-5xl sm:text-6xl lg:text-[2.75rem] xl:text-6xl font-medium tracking-[-0.04em] text-[var(--nx-black)] whitespace-nowrap">
                   Hasta 35<span class="text-[var(--nx-grey-300)]">%</span>
                 </div>
                 <p class="m-0 text-sm text-[var(--nx-text-secondary)]">
