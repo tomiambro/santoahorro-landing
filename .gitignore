@@ -3,5 +3,7 @@ dist/
 .wrangler/
 .env
 .env.*
+.dev.vars
+exports/
 .DS_Store
 *.log

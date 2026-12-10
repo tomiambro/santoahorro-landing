@@ -1,3 +1,5 @@
+import { AMBA_ZONE_GROUPS } from "../data/ambaZones";
+
 export interface FaqItem {
   id: string;
   question: string;
@@ -29,18 +31,6 @@ export const faqs: FaqItem[] = [
     answer:
       "Combinamos promociones oficiales de bancos, billeteras y cadenas con la validación en tiempo real de los vecinos (“¿Está disponible este descuento?”). Si una promo acumula reportes negativos, se oculta automáticamente.",
   },
-];
-
-const previewZones = [
-  "Palermo (CABA)",
-  "Caballito (CABA)",
-  "Belgrano (CABA)",
-  "Villa Urquiza (CABA)",
-  "Almagro (CABA)",
-  "Recoleta (CABA)",
-  "San Martín",
-  "Vicente López",
-  "Otro barrio de CABA",
 ];
 
 export function renderFaqSection(): string {
@@ -103,11 +93,7 @@ export function renderWaitlistSection(): string {
     <section id="lista-espera" class="padding-section-medium">
       <div class="padding-global">
         <div class="container-medium">
-          <div
-            id="waitlist-panel"
-            data-active-role="comprador"
-            class="waitlist_card reveal"
-          >
+          <div id="waitlist-panel" class="waitlist_card reveal">
             <div class="grid grid-cols-1 gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
               <div class="flex flex-col items-start gap-4">
                 <span class="tag-item tag-item--mint">Acceso anticipado</span>
@@ -118,34 +104,53 @@ export function renderWaitlistSection(): string {
                   Vamos a avisar cuando abramos la beta en AMBA, empezando por compradores y luego comercios locales.
                 </p>
 
-                <div class="inline-flex rounded-full bg-[var(--nx-grey-100)] p-1 border border-[var(--nx-border-primary)]" role="tablist" aria-label="Tipo de registro">
-                  <button
-                    type="button"
-                    role="tab"
-                    id="waitlist-tab-comprador"
-                    data-role-tab="comprador"
-                    aria-selected="true"
-                    class="min-h-[40px] rounded-full px-4 py-2 text-xs font-medium uppercase tracking-[0.08em] cursor-pointer transition-colors bg-[var(--nx-black)] text-white border-none"
-                  >
-                    Soy comprador
-                  </button>
-                  <button
-                    type="button"
-                    role="tab"
-                    id="waitlist-tab-vendedor"
-                    data-role-tab="vendedor"
-                    aria-selected="false"
-                    class="min-h-[40px] rounded-full px-4 py-2 text-xs font-medium uppercase tracking-[0.08em] cursor-pointer transition-colors bg-transparent text-[var(--nx-text-secondary)] border-none"
-                  >
-                    Soy comercio
-                  </button>
+                <div class="inline-flex items-center gap-2 rounded-full bg-[var(--nx-grey-100)] px-3.5 py-2 text-xs font-medium text-[var(--nx-black)] border border-[var(--nx-border-primary)]">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0a9268" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                  <span>Email opcional · Podés participar sin dar datos personales</span>
                 </div>
               </div>
 
               <form
-                id="waitlist-preview-form"
+                id="waitlist-form"
+                novalidate
                 class="rounded-2xl bg-[var(--nx-grey-100)] p-5 sm:p-6 flex flex-col gap-4 border border-[var(--nx-border-primary)]"
               >
+                <div class="flex flex-col gap-1.5">
+                  <label for="waitlist-zone" class="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--nx-black)]">
+                    Barrio o partido (AMBA)
+                  </label>
+                  <div class="relative">
+                    <select
+                      id="waitlist-zone"
+                      name="zone"
+                      required
+                      class="min-h-[44px] w-full appearance-none rounded-xl bg-white pl-3.5 pr-10 py-2.5 text-sm text-[var(--nx-black)] border border-[var(--nx-border-primary)] outline-none focus:border-[var(--nx-black)] cursor-pointer"
+                    >
+                      <option value="" disabled selected>Elegí tu barrio o partido</option>
+                      ${AMBA_ZONE_GROUPS.map(
+                        (group) => /*html*/ `
+                        <optgroup label="${group.label}">
+                          ${group.zones
+                            .map((zone) => /*html*/ `<option value="${zone}">${zone}</option>`)
+                            .join("")}
+                        </optgroup>
+                      `,
+                      ).join("")}
+                    </select>
+                    <span
+                      class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-[var(--nx-text-secondary)]"
+                      aria-hidden="true"
+                    >
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+
                 <div class="flex flex-col gap-1.5">
                   <label for="waitlist-email" class="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--nx-black)]">
                     Tu email (opcional)
@@ -154,40 +159,23 @@ export function renderWaitlistSection(): string {
                     id="waitlist-email"
                     name="email"
                     type="email"
-                    required
+                    autocomplete="email"
                     placeholder="nombre@correo.com"
                     class="min-h-[44px] w-full rounded-xl bg-white px-3.5 py-2.5 text-sm text-[var(--nx-black)] border border-[var(--nx-border-primary)] outline-none focus:border-[var(--nx-black)]"
                   />
+                  <p class="m-0 text-xs text-[var(--nx-text-secondary)] leading-relaxed">
+                    Dejanos tu mail si querés que te avisemos al lanzar, o dejalo vacío para sumar tu interés sin dar datos personales.
+                  </p>
                 </div>
 
-                <div class="flex flex-col gap-1.5">
-                  <label for="waitlist-zone" class="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--nx-black)]">
-                    Barrio o partido
-                  </label>
-                  <select
-                    id="waitlist-zone"
-                    name="zone"
-                    class="min-h-[44px] w-full rounded-xl bg-white px-3.5 py-2.5 text-sm text-[var(--nx-black)] border border-[var(--nx-border-primary)] outline-none focus:border-[var(--nx-black)]"
-                  >
-                    ${previewZones.map((zone) => /*html*/ `<option value="${zone}">${zone}</option>`).join("")}
-                  </select>
-                </div>
+                <div id="waitlist-turnstile" hidden class="w-full min-h-[65px] flex items-center"></div>
 
-                <div id="waitlist-shop-field" hidden class="flex flex-col gap-1.5">
-                  <label for="waitlist-shop-name" class="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--nx-black)]">
-                    Nombre del comercio
-                  </label>
-                  <input
-                    id="waitlist-shop-name"
-                    name="shop_name"
-                    type="text"
-                    placeholder="Ej: Verdulería La Esquina"
-                    class="min-h-[44px] w-full rounded-xl bg-white px-3.5 py-2.5 text-sm text-[var(--nx-black)] border border-[var(--nx-border-primary)] outline-none focus:border-[var(--nx-black)]"
-                  />
-                </div>
-
-                <button type="submit" class="button-icon button-icon--dark w-full mt-1">
-                  <span>Me interesa</span>
+                <button
+                  id="waitlist-submit-btn"
+                  type="submit"
+                  class="button-icon button-icon--dark w-full mt-1 disabled:opacity-60 disabled:cursor-not-allowed"
+                >
+                  <span id="waitlist-submit-label">Me interesa</span>
                   <span class="button-icon_circle" aria-hidden="true">
                     <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
                       <path
@@ -202,7 +190,7 @@ export function renderWaitlistSection(): string {
                 </button>
 
                 <p
-                  id="waitlist-preview-status"
+                  id="waitlist-status"
                   role="status"
                   aria-live="polite"
                   hidden
