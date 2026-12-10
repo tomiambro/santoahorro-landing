@@ -33,17 +33,17 @@ const steps: StepSpec[] = [
       "La lista se filtra automáticamente al día de hoy y colorea cada local según tu mejor descuento disponible. Fijate en el mapa cómo llegar.",
     visualHtml: /*html*/ `
       <span class="flex flex-col justify-center gap-2 rounded-xl bg-white p-4 border border-[var(--nx-border-primary)] shadow-sm h-full">
-        <span class="flex items-center justify-between rounded-lg bg-[var(--nx-grey-100)] px-3 py-2 text-xs">
+        <span class="flex items-center justify-between gap-2 rounded-lg bg-[var(--nx-grey-100)] px-3 py-2 text-xs">
           <span class="font-medium text-[var(--nx-black)]">Vicente López · Almacén</span>
-          <span class="rounded-full bg-[#16a34a] px-2 py-0.5 text-[11px] font-semibold text-white">35%</span>
+          <span class="shrink-0 rounded-full bg-[#16a34a] px-2 py-0.5 text-[11px] font-semibold text-white">35%</span>
         </span>
-        <span class="flex items-center justify-between rounded-lg bg-[var(--nx-grey-100)] px-3 py-2 text-xs">
+        <span class="flex items-center justify-between gap-2 rounded-lg bg-[var(--nx-grey-100)] px-3 py-2 text-xs">
           <span class="font-medium text-[var(--nx-black)]">Palermo · Súper</span>
-          <span class="rounded-full bg-[#00b87c] px-2 py-0.5 text-[11px] font-semibold text-white">25% +2</span>
+          <span class="shrink-0 rounded-full bg-[#00b87c] px-2 py-0.5 text-[11px] font-semibold text-white">25% +2</span>
         </span>
-        <span class="flex items-center justify-between rounded-lg bg-[var(--nx-grey-100)] px-3 py-2 text-xs">
+        <span class="flex items-center justify-between gap-2 rounded-lg bg-[var(--nx-grey-100)] px-3 py-2 text-xs">
           <span class="font-medium text-[var(--nx-black)]">San Martín · Verdulería</span>
-          <span class="rounded-full bg-[#f59e0b] px-2 py-0.5 text-[11px] font-semibold text-[var(--nx-black)]">15%</span>
+          <span class="shrink-0 rounded-full bg-[#f59e0b] px-2 py-0.5 text-[11px] font-semibold text-[var(--nx-black)]">15%</span>
         </span>
       </span>
     `,
@@ -61,7 +61,7 @@ const steps: StepSpec[] = [
           <span class="h-1.5 w-full overflow-hidden rounded-full bg-[var(--nx-grey-100)]">
             <span class="block h-full w-[95%] rounded-full bg-[var(--nx-hero-green-mid)]"></span>
           </span>
-          <span class="flex items-center justify-between text-[11px]">
+          <span class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[11px]">
             <span class="font-semibold text-[#066e4b]">95% confirmado vigente</span>
             <span class="text-[var(--nx-text-secondary)]">18 vecinos hoy</span>
           </span>
@@ -90,29 +90,24 @@ export function renderHowItWorksSection(): string {
             <div class="works_panels">
               ${steps
       .map(
-        (item, index) => /*html*/ `
-                <button
-                  type="button"
-                  class="works_step ${index === 0 ? "is-active" : ""}"
-                  data-step="${item.step}"
-                  aria-pressed="${index === 0 ? "true" : "false"}"
-                >
-                  <span class="flex flex-col justify-between gap-8 min-w-0 flex-1">
+        (item) => /*html*/ `
+                <article class="works_step" data-step="${item.step}">
+                  <div class="flex flex-col gap-5 min-w-0">
                     <span class="tag-item tag-item--mint w-fit">${item.badge}</span>
-                    <span class="flex flex-col gap-2">
-                      <span class="text-xl sm:text-2xl font-medium tracking-[-0.03em] text-[var(--nx-black)] leading-snug">
+                    <div class="flex flex-col gap-2">
+                      <h3 class="text-xl sm:text-2xl font-medium tracking-[-0.03em] text-[var(--nx-black)] leading-snug">
                         ${item.title}
-                      </span>
-                      <span class="text-sm text-[var(--nx-text-secondary)] leading-relaxed">
+                      </h3>
+                      <p class="m-0 text-sm text-[var(--nx-text-secondary)] leading-relaxed">
                         ${item.description}
-                      </span>
-                    </span>
-                  </span>
+                      </p>
+                    </div>
+                  </div>
 
-                  <span class="works_visual mockup-static" aria-hidden="true">
+                  <div class="works_visual mockup-static" aria-hidden="true">
                     ${item.visualHtml}
-                  </span>
-                </button>
+                  </div>
+                </article>
               `,
       )
       .join("")}

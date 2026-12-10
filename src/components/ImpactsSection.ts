@@ -3,37 +3,34 @@ export function renderImpactsSection(): string {
     <section id="impacto" class="padding-section-medium">
       <div class="padding-global">
         <div class="container-large flex flex-col gap-12">
-          <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between reveal">
-            <div class="flex flex-col items-start gap-4">
-              <span class="tag-item tag-item--light">El impacto</span>
-              <h2>Ahorro real<br />en cada compra</h2>
-            </div>
-
-            <p class="m-0 max-w-[26rem] text-[var(--nx-text-secondary)]">
+          <div class="flex flex-col items-center text-center gap-4 max-w-[44rem] mx-auto reveal">
+            <span class="tag-item tag-item--light">El impacto</span>
+            <h2>Ahorro real<br />en cada compra</h2>
+            <p class="m-0 max-w-[38rem] text-[var(--nx-text-secondary)]">
               Las promociones cambian según el día, el banco y el comercio. Santoahorro ordena
               todo para que sepas exactamente cuánto ahorrás antes de pagar.
             </p>
           </div>
 
           <div class="impacts_grid">
-              <div class="impact_card flex flex-1 flex-col justify-between gap-12 reveal">
-                <p class="m-0 text-base sm:text-lg font-medium tracking-[-0.02em] text-[var(--nx-text-primary)] leading-snug">
-                  Combiná tus billeteras y promociones del día sin revisar seis apps antes de salir.
-                </p>
+            <!-- Column 1: Savings Stat Card -->
+            <div class="impact_card flex flex-col justify-between gap-10 reveal">
+              <p class="m-0 text-base sm:text-lg font-medium tracking-[-0.02em] text-[var(--nx-text-primary)] leading-snug">
+                Combiná tus billeteras y promociones del día sin revisar seis apps antes de salir.
+              </p>
 
-                <div class="flex flex-col gap-1">
-                  <div class="text-5xl sm:text-6xl font-medium tracking-[-0.04em] text-[var(--nx-black)]">
-                    Hasta 35<span class="text-[var(--nx-grey-300)]">%</span>
-                  </div>
-                  <p class="m-0 text-sm text-[var(--nx-text-secondary)]">
-                    de ahorro en supermercados, carnicerías y verdulerías del barrio
-                  </p>
+              <div class="flex flex-col gap-1">
+                <div class="text-5xl sm:text-6xl lg:text-[2.75rem] xl:text-6xl font-medium tracking-[-0.04em] text-[var(--nx-black)] whitespace-nowrap">
+                  Hasta 35<span class="text-[var(--nx-grey-300)]">%</span>
                 </div>
+                <p class="m-0 text-sm text-[var(--nx-text-secondary)]">
+                  de ahorro en supermercados, carnicerías y verdulerías del barrio
+                </p>
               </div>
             </div>
 
             <!-- Column 2: Tall Dark Charcoal Focal Card -->
-            <div class="impact_card impact_card--dark flex flex-col justify-between gap-14 min-h-[22rem] reveal">
+            <div class="impact_card impact_card--dark flex flex-col justify-between gap-10 min-h-[22rem] lg:min-h-[19.5rem] reveal">
               <div class="flex flex-col gap-4">
                 <p class="m-0 text-lg sm:text-xl font-medium tracking-[-0.02em] text-white leading-snug">
                   No pierdas más descuentos por no acordarte qué banco o billetera toca hoy.
@@ -52,13 +49,11 @@ export function renderImpactsSection(): string {
 
             <!-- Column 3: Stat Card + Mint Icon Highlight Card -->
             <div class="flex flex-col gap-6">
-              <div class="impact_card flex flex-1 flex-col justify-between gap-12 reveal">
+              <div class="impact_card flex flex-1 flex-col justify-center reveal">
                 <p class="m-0 text-base sm:text-lg font-medium tracking-[-0.02em] text-[var(--nx-text-primary)] leading-snug">
                   Cobertura desde el día uno combinando promos oficiales de cadenas y bancos con
                   reportes reales del barrio.
                 </p>
-
-                
               </div>
 
               <div class="impact_card flex items-center gap-4 reveal">

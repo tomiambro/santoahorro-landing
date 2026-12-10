@@ -361,7 +361,6 @@
 
   .button:focus-visible,
   .button-icon:focus-visible,
-  .works_step:focus-visible,
   .faq_trigger:focus-visible,
   .navbar_link:focus-visible {
     outline: 2px solid var(--nx-accent-mint);
@@ -538,7 +537,7 @@
     flex-shrink: 0;
   }
 
-  /* Expanding 3-Step How-It-Works Shell */
+  /* 3-Step How-It-Works Shell */
   .works_shell {
     background-color: var(--nx-bg-primary);
     border-radius: var(--nx-radius-xl);
@@ -548,8 +547,8 @@
   }
 
   .works_panels {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr;
     gap: 1rem;
   }
 
@@ -564,50 +563,21 @@
     border: 1px solid transparent;
     border-radius: var(--nx-radius-lg);
     padding: 1.5rem;
-    cursor: default;
-    transition:
-      flex 360ms var(--nx-ease),
-      background-color var(--nx-duration) var(--nx-ease),
-      border-color var(--nx-duration) var(--nx-ease);
+    min-width: 0;
   }
 
   .works_visual {
-    display: block;
+    display: grid;
   }
 
   @media (min-width: 992px) {
     .works_panels {
-      flex-direction: row;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       align-items: stretch;
-      min-height: 23rem;
     }
 
-    .works_step {
-      flex: 1 1 0%;
-      flex-direction: row;
-      align-items: stretch;
-      min-width: 0;
-      overflow: hidden;
-      cursor: pointer;
-    }
-
-    .works_step:hover {
-      border-color: #dfdfdf;
-    }
-
-    .works_step.is-active {
-      flex: 2.25 1 0%;
-      background-color: #f3f5f7;
-      border-color: #e4e7ec;
-    }
-
-    .works_step:not(.is-active) .works_visual {
-      display: none;
-    }
-
-    .works_step.is-active .works_visual {
-      flex: 1 1 52%;
-      min-width: 0;
+    .works_visual {
+      min-height: 9.5rem;
     }
   }
 
@@ -732,7 +702,6 @@
   .button,
   .button-icon,
   .button-icon_circle,
-  .works_step,
   .faq_chevron,
   .reveal {
     transition: none;
