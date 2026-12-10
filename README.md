@@ -41,4 +41,7 @@ Local Cloudflare preview runs at `http://localhost:8788` (including `/api/health
    - Bind `WAITLIST_DB` under `[[d1_databases]]` and set the public `TURNSTILE_SITE_KEY` under `[vars]` in `wrangler.toml` (Cloudflare Pages manages bindings via `wrangler.toml` when present).
    - Create a **Cloudflare Turnstile** widget for `santoahorro.ar` and `santoahorro-landing.pages.dev` (without `*.`; Cloudflare automatically covers all subdomains), then set **`TURNSTILE_SECRET_KEY`** as an encrypted secret in **Cloudflare Dashboard → Settings → Variables and Secrets** (or `npx wrangler pages secret put TURNSTILE_SECRET_KEY --project-name=santoahorro-landing`).
    - Export waitlist CSVs anytime via `./scripts/export-waitlist.sh` (`--local` for local D1).
-5. Subsequent pushes to `main` automatically deploy to production, and pull requests deploy preview branches.
+5. **Google Analytics 4 (`PER-177`):**
+   - Add a **GitHub Actions Repository Variable** named `VITE_GA_MEASUREMENT_ID` (`G-XXXXXXXXXX`) under **Settings → Secrets and variables → Actions → Variables**.
+   - GA4 is injected only on pushes to `main` and guarded at runtime to run exclusively on `santoahorro.ar` / `www.santoahorro.ar` (PR previews and local dev send zero events).
+6. Subsequent pushes to `main` automatically deploy to production, and pull requests deploy preview branches.

@@ -19,6 +19,7 @@ export function renderMerchantsSection(): string {
                   <a
                     href="#lista-espera"
                     id="cta-soy-comercio"
+                    data-cta-location="comercios"
                     class="button-icon"
                   >
                     <span>Sumar mi comercio</span>

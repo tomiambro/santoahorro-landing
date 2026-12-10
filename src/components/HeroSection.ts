@@ -25,7 +25,7 @@ export function renderHeroSection(): string {
                 </p>
 
                 <div class="flex flex-wrap items-center gap-4 pt-1">
-                  <a href="#lista-espera" class="button-icon">
+                  <a href="#lista-espera" data-cta-location="hero" class="button-icon">
                     <span>Ir a la app</span>
                     <span class="button-icon_circle" aria-hidden="true">
                       <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
