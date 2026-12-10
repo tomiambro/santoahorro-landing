@@ -15,3 +15,9 @@ pages_build_output_dir = "dist"
 # database_name = "santoahorro-waitlist"
 # database_id = "<YOUR_D1_DATABASE_ID>"
 # migrations_dir = "migrations"
+
+[[d1_databases]]
+binding = "santoahorro_waitlist"
+database_name = "santoahorro-waitlist"
+database_id = "af6dba59-0c5c-4452-a57e-4fb7dc010c5e"
+migrations_dir = "migrations"
