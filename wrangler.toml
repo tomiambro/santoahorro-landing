@@ -2,24 +2,16 @@ name = "santoahorro-landing"
 compatibility_date = "2026-04-01"
 pages_build_output_dir = "dist"
 
-# Waitlist bindings (PER-156) are configured in Cloudflare Pages -> Settings -> Bindings
-# so CI deploys stay portable across environments without hardcoding database IDs:
-#   - D1 Database binding: WAITLIST_DB -> santoahorro-waitlist
-#   - KV Namespace binding (optional): WAITLIST_RATE_LIMIT
-#   - Environment variables: TURNSTILE_SITE_KEY, TURNSTILE_SECRET_KEY (secret)
-#
-# For local D1 development & migrations, use wrangler.local.toml (npm run db:migrate:local).
-# If you prefer managing the D1 binding in git, paste your real database_id below:
-# [[d1_databases]]
-# binding = "WAITLIST_DB"
-# database_name = "santoahorro-waitlist"
-# database_id = "<YOUR_D1_DATABASE_ID>"
-# migrations_dir = "migrations"
+# Waitlist bindings & public vars (PER-156) managed by Wrangler for both Production and Preview.
+# Secrets (TURNSTILE_SECRET_KEY) are NEVER committed here; configure them in Cloudflare Dashboard
+# (Settings -> Variables and Secrets) or via `npx wrangler pages secret put TURNSTILE_SECRET_KEY`.
+# For isolated local D1 dev & migrations, use wrangler.local.toml (`npm run db:migrate:local`).
 
 [[d1_databases]]
-binding = "santoahorro_waitlist"
+binding = "WAITLIST_DB"
 database_name = "santoahorro-waitlist"
 database_id = "af6dba59-0c5c-4452-a57e-4fb7dc010c5e"
 migrations_dir = "migrations"
 
+[vars]
 TURNSTILE_SITE_KEY = "0x4AAAAAAGohayXRuk_RscN1"
