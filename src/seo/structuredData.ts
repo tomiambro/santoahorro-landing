@@ -20,16 +20,16 @@ export function buildStructuredDataGraph() {
         },
         areaServed: [
           {
+            "@type": "AdministrativeArea",
+            name: "Área Metropolitana de Buenos Aires (AMBA)",
+          },
+          {
             "@type": "City",
-            name: "Ciudad Autónoma de Buenos Aires",
+            name: "Ciudad Autónoma de Buenos Aires (CABA)",
           },
           {
             "@type": "AdministrativeArea",
-            name: "San Martín, Provincia de Buenos Aires",
-          },
-          {
-            "@type": "AdministrativeArea",
-            name: "Vicente López, Provincia de Buenos Aires",
+            name: "Gran Buenos Aires (Zona Norte, Oeste y Sur)",
           },
         ],
       },
@@ -52,9 +52,11 @@ export function buildStructuredDataGraph() {
         operatingSystem: "Web",
         inLanguage: "es-AR",
         description:
-          "Mapa de descuentos y promociones bancarias vigentes hoy en supermercados, verdulerías, carnicerías y almacenes de CABA, San Martín y Vicente López, filtrado por MODO, Cuenta DNI, Mercado Pago, bancos y efectivo sin vincular tarjetas.",
+          "Descuentos y promociones bancarias vigentes hoy en supermercados, verdulerías, carnicerías y almacenes de AMBA (CABA y Gran Buenos Aires), filtrados por MODO, Cuenta DNI, Mercado Pago, bancos y efectivo sin vincular tarjetas.",
         areaServed: [
-          "Área Metropolitana de Buenos Aires",
+          "Área Metropolitana de Buenos Aires (AMBA)",
+          "Ciudad Autónoma de Buenos Aires",
+          "Gran Buenos Aires",
         ],
         offers: {
           "@type": "Offer",
@@ -69,7 +71,7 @@ export function buildStructuredDataGraph() {
         "@type": "WebPage",
         "@id": `${SITE_URL}#webpage`,
         url: SITE_URL,
-        name: "santoahorro.ar — Todos los descuentos de tu barrio en un solo lugar",
+        name: "santoahorro.ar — Descuentos y promociones hoy en tu barrio",
         inLanguage: "es-AR",
         isPartOf: {
           "@id": `${SITE_URL}#website`,
